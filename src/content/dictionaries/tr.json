@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "siteName": "Saray Gold & Diamond",
+    "defaultTitle": "Saray Gold & Diamond | Ankara Kuyumcu",
+    "defaultDescription": "Saray Gold & Diamond, Ankara Çankaya'da altın, pırlanta ve yatırım altını ürünleri sunan bir kuyumcudur. Güncel bilgi için WhatsApp'tan ulaşın.",
+    "homeTitle": "Saray Gold & Diamond | Altın ve Pırlanta Mücevher, Ankara",
+    "homeDescription": "Ankara Çankaya'da altın takı, pırlanta mücevher, alyans ve yatırım altını. Ürün bilgisi için WhatsApp'tan iletişime geçin."
+  },
+  "nav": {
+    "home": "Anasayfa",
+    "categories": "Koleksiyonlar",
+    "about": "Hakkımızda",
+    "visit": "Ziyaret Edin",
+    "contact": "İletişim",
+    "openMenu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat",
+    "menuLabel": "Ana menü"
+  },
+  "language": {
+    "switchTo": "English",
+    "current": "Türkçe",
+    "label": "Dil seçimi"
+  },
+  "hero": {
+    "eyebrow": "Çankaya, Ankara",
+    "title": "Altın ve Pırlantada Zarif Seçimler",
+    "subtitle": "Alyanstan yatırım altınına, günlük kullanımdan özel günlere; geniş bir altın ve pırlanta mücevher yelpazesi.",
+    "ctaWhatsapp": "WhatsApp'tan Sorun",
+    "ctaCategories": "Koleksiyonlara Göz Atın"
+  },
+  "priceNotice": {
+    "message": "Güncel fiyat için WhatsApp’tan iletişime geçin."
+  },
+  "featuredCollections": {
+    "eyebrow": "Öne Çıkanlar",
+    "title": "Seçkin Koleksiyonlar",
+    "subtitle": "Ürün yelpazemizden bir kesit."
+  },
+  "featuredProducts": {
+    "eyebrow": "Vitrinden",
+    "title": "Örnek Ürünler",
+    "subtitle": "Gerçek ürün görselleri ve detayları mağaza sahibinin onayıyla yakında eklenecektir.",
+    "exampleBadge": "Örnek ürün",
+    "detailsPending": "Detaylar yakında"
+  },
+  "craftsmanship": {
+    "eyebrow": "Saray Gold & Diamond",
+    "title": "Altın ve Pırlanta Dünyası",
+    "body": "Saray Gold & Diamond, alyanstan yüzüğe, kolyeden küpeye, yatırım altınından sarrafiyeye kadar geniş bir altın ve pırlanta mücevher seçkisi sunar. Ankara Çankaya'daki mağazamızdaki ürünlerimiz hakkında bilgi almak için bizimle WhatsApp üzerinden iletişime geçebilirsiniz."
+  },
+  "categoryOverview": {
+    "eyebrow": "Ürün Grupları",
+    "title": "Koleksiyonlarımız",
+    "subtitle": "Sunduğumuz altın ve pırlanta ürün grupları.",
+    "askAbout": "hakkında sorun"
+  },
+  "visitUs": {
+    "eyebrow": "Mağazamız",
+    "title": "Bizi Ziyaret Edin",
+    "addressLabel": "Adres",
+    "hoursLabel": "Çalışma Saatleri",
+    "mapLinkLabel": "Yandex Haritalar'da Görüntüle",
+    "closed": "Kapalı"
+  },
+  "days": {
+    "monday": "Pazartesi",
+    "tuesday": "Salı",
+    "wednesday": "Çarşamba",
+    "thursday": "Perşembe",
+    "friday": "Cuma",
+    "saturday": "Cumartesi",
+    "sunday": "Pazar"
+  },
+  "contactCta": {
+    "title": "Sorularınız mı var?",
+    "subtitle": "Ürünlerimiz hakkında en hızlı yanıtı WhatsApp üzerinden alabilirsiniz.",
+    "ctaWhatsapp": "WhatsApp'tan Yazın",
+    "socialLabel": "Bizi takip edin"
+  },
+  "footer": {
+    "description": "Saray Kuyumculuk Ankara — Çankaya, Ankara'da altın ve pırlanta mücevher.",
+    "navTitle": "Sayfalar",
+    "contactTitle": "İletişim",
+    "hoursTitle": "Çalışma Saatleri",
+    "socialTitle": "Sosyal Medya",
+    "rights": "Tüm hakları saklıdır.",
+    "priceNote": "Fiyatlar için WhatsApp'tan bize ulaşın."
+  },
+  "whatsapp": {
+    "buttonLabel": "WhatsApp",
+    "floatingLabel": "WhatsApp'tan yazın",
+    "newTabNote": "(yeni sekmede açılır)"
+  },
+  "common": {
+    "openInNewTab": "yeni sekmede açılır"
+  },
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "body": "Aradığınız sayfa bulunamadı ya da desteklenmeyen bir dil bağlantısı kullandınız.",
+    "backHome": "Anasayfaya dön"
+  }
+}

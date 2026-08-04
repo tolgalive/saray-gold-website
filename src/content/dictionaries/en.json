@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "siteName": "Saray Gold & Diamond",
+    "defaultTitle": "Saray Gold & Diamond | Jewellery Shop in Ankara",
+    "defaultDescription": "Saray Gold & Diamond is a jewellery shop in Çankaya, Ankara offering gold, diamond and investment gold products. Contact us on WhatsApp for current information.",
+    "homeTitle": "Saray Gold & Diamond | Gold & Diamond Jewellery, Ankara",
+    "homeDescription": "Gold jewellery, diamond jewellery, wedding bands and investment gold in Çankaya, Ankara. Contact us on WhatsApp for product information."
+  },
+  "nav": {
+    "home": "Home",
+    "categories": "Collections",
+    "about": "About",
+    "visit": "Visit Us",
+    "contact": "Contact",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menuLabel": "Main menu"
+  },
+  "language": {
+    "switchTo": "Türkçe",
+    "current": "English",
+    "label": "Language selection"
+  },
+  "hero": {
+    "eyebrow": "Çankaya, Ankara",
+    "title": "Elegant Choices in Gold & Diamond",
+    "subtitle": "From wedding bands to investment gold, everyday pieces to special occasions — a wide range of gold and diamond jewellery.",
+    "ctaWhatsapp": "Ask on WhatsApp",
+    "ctaCategories": "Browse Collections"
+  },
+  "priceNotice": {
+    "message": "Contact us on WhatsApp for the current price."
+  },
+  "featuredCollections": {
+    "eyebrow": "Highlights",
+    "title": "Featured Collections",
+    "subtitle": "A glimpse of our product range."
+  },
+  "featuredProducts": {
+    "eyebrow": "From the Showcase",
+    "title": "Example Products",
+    "subtitle": "Real product photos and details will be added soon with the store owner's approval.",
+    "exampleBadge": "Example item",
+    "detailsPending": "Details coming soon"
+  },
+  "craftsmanship": {
+    "eyebrow": "Saray Gold & Diamond",
+    "title": "A World of Gold & Diamond",
+    "body": "Saray Gold & Diamond offers a wide selection of gold and diamond jewellery, from wedding bands to rings, necklaces to earrings, investment gold to bullion products. Visit our store in Çankaya, Ankara, or reach out on WhatsApp for information about our products."
+  },
+  "categoryOverview": {
+    "eyebrow": "Product Groups",
+    "title": "Our Collections",
+    "subtitle": "The gold and diamond product groups we offer.",
+    "askAbout": "Ask about"
+  },
+  "visitUs": {
+    "eyebrow": "Our Store",
+    "title": "Visit Us",
+    "addressLabel": "Address",
+    "hoursLabel": "Opening Hours",
+    "mapLinkLabel": "View on Yandex Maps",
+    "closed": "Closed"
+  },
+  "days": {
+    "monday": "Monday",
+    "tuesday": "Tuesday",
+    "wednesday": "Wednesday",
+    "thursday": "Thursday",
+    "friday": "Friday",
+    "saturday": "Saturday",
+    "sunday": "Sunday"
+  },
+  "contactCta": {
+    "title": "Have a question?",
+    "subtitle": "The fastest way to reach us is on WhatsApp.",
+    "ctaWhatsapp": "Message Us on WhatsApp",
+    "socialLabel": "Follow us"
+  },
+  "footer": {
+    "description": "Saray Kuyumculuk Ankara — Gold and diamond jewellery in Çankaya, Ankara.",
+    "navTitle": "Pages",
+    "contactTitle": "Contact",
+    "hoursTitle": "Opening Hours",
+    "socialTitle": "Social Media",
+    "rights": "All rights reserved.",
+    "priceNote": "Contact us on WhatsApp for prices."
+  },
+  "whatsapp": {
+    "buttonLabel": "WhatsApp",
+    "floatingLabel": "Message us on WhatsApp",
+    "newTabNote": "(opens in a new tab)"
+  },
+  "common": {
+    "openInNewTab": "opens in a new tab"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you're looking for doesn't exist, or you used an unsupported language link.",
+    "backHome": "Back to home"
+  }
+}
