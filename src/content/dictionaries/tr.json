@@ -70,7 +70,11 @@
   },
   "home": {
     "hero": {
-      "headline": ["1990'dan bu yana", "altın, en güzel", "ışığında."],
+      "headline": [
+        "1990'dan bu yana",
+        "altın, en güzel",
+        "ışığında."
+      ],
       "lead": "Çankaya'daki mağazamızda altın, pırlanta ve yatırım altını. Beğendiğiniz parçayı WhatsApp'tan sorun, mağazada birlikte bakalım.",
       "imageAlt": "Saray Gold & Diamond vitrini: sıra sıra asılı bilezikler ve büstlerde kolyeler"
     },
@@ -145,7 +149,8 @@
   },
   "collectionsPage": {
     "title": "Koleksiyonlar",
-    "lead": "Beğendiğiniz bir parça mı var? Kodunu WhatsApp'tan yazın, size bilgi verelim."
+    "lead": "Beğendiğiniz bir parça mı var? Kodunu WhatsApp'tan yazın, size bilgi verelim.",
+    "open": "Koleksiyonu aç"
   },
   "categoryPage": {
     "askCategory": "Bu koleksiyonu sor",
@@ -154,8 +159,7 @@
   "piecePage": {
     "alsoIn": "Şu koleksiyonlarda da",
     "related": "{category} koleksiyonundan",
-    "imageAlt": "{name}, kod {id}",
-    "provisional": "Koleksiyon bilgisi henüz kesinleşmedi."
+    "imageAlt": "{name}, kod {id}"
   },
   "galleryPage": {
     "title": "Vitrin",
@@ -169,7 +173,10 @@
   },
   "aboutPage": {
     "title": "Hakkımızda",
-    "headline": ["Saray Gold & Diamond,", "1990'dan bu yana."],
+    "headline": [
+      "Saray Gold & Diamond,",
+      "1990'dan bu yana."
+    ],
     "lead": "Altın takılar, pırlanta, bilezikler ve yatırım altını; Çankaya'daki mağazamızda bir arada.",
     "storeTitle": "Mağazamız",
     "storeBody": "Bizi Turan Güneş Bulvarı'nda, Selin İş Merkezi'nde bulabilirsiniz. Parçaları yakından görmek, denemek ve aklınızdaki her şeyi sormak için uğrayın.",

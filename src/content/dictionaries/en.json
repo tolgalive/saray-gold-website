@@ -70,7 +70,11 @@
   },
   "home": {
     "hero": {
-      "headline": ["Since 1990,", "gold in its", "finest light."],
+      "headline": [
+        "Since 1990,",
+        "gold in its",
+        "finest light."
+      ],
       "lead": "Gold, diamonds and investment gold at our store in Çankaya, Ankara. Ask about any piece on WhatsApp, then see it with us in the store.",
       "imageAlt": "The Saray Gold & Diamond window: bangles hanging in rows and necklaces on busts"
     },
@@ -145,7 +149,8 @@
   },
   "collectionsPage": {
     "title": "Collections",
-    "lead": "Found something you like? Send us its code on WhatsApp and we will tell you more."
+    "lead": "Found something you like? Send us its code on WhatsApp and we will tell you more.",
+    "open": "Open the collection"
   },
   "categoryPage": {
     "askCategory": "Ask about this collection",
@@ -154,8 +159,7 @@
   "piecePage": {
     "alsoIn": "Also in",
     "related": "More from {category}",
-    "imageAlt": "{name}, code {id}",
-    "provisional": "Collection placement to be confirmed."
+    "imageAlt": "{name}, code {id}"
   },
   "galleryPage": {
     "title": "The Window",
@@ -169,7 +173,10 @@
   },
   "aboutPage": {
     "title": "About",
-    "headline": ["Saray Gold & Diamond,", "since 1990."],
+    "headline": [
+      "Saray Gold & Diamond,",
+      "since 1990."
+    ],
     "lead": "Gold jewellery, diamonds, bracelets and investment gold, together in our store in Çankaya, Ankara.",
     "storeTitle": "Our store",
     "storeBody": "You can find us at Selin İş Merkezi on Turan Güneş Bulvarı. Come by to see the pieces in person, try them on, and ask us anything.",

@@ -30,7 +30,7 @@ export function StorySection({ labels, headingLevel = "h2" }: StorySectionProps)
             ))}
           </p>
           <div className="mt-6 flex items-center gap-4">
-            <span data-reveal="line" className="block h-px w-24 bg-gold-deep" />
+            <span data-reveal="line" aria-hidden="true" className="block h-px w-24 text-gold-deep" />
             <p className="text-sm font-medium tracking-wide text-gold-deep">
               <YearsSince template={labels.years} initialYears={yearsInBusiness()} />
             </p>

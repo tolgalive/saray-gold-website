@@ -244,28 +244,48 @@ html[data-intro="done"] .intro {
   opacity: 1;
   transform: none;
 }
-.js [data-reveal="curtain"] {
-  clip-path: inset(100% 0 0 0);
-  transition: clip-path 1s var(--ease-curtain);
+/* Curtain: a cover panel lifts off the photo. The element itself is never
+   clipped or scaled — IntersectionObserver reports a fully clip-path'ed or
+   scaleX(0) element as "not intersecting", so it would never reveal. */
+.js [data-reveal="curtain"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: var(--curtain-color, var(--color-night));
+  transform-origin: top;
+  transition: transform 1.1s var(--ease-curtain);
   transition-delay: var(--reveal-delay, 0s);
+}
+.js [data-reveal="curtain"].is-revealed::before {
+  transform: scaleY(0);
 }
 .js [data-reveal="curtain"] img {
   transform: scale(1.05);
   transition: transform 1.6s var(--ease-glide);
 }
-.js [data-reveal="curtain"].is-revealed {
-  clip-path: inset(0 0 0 0);
-}
 .js [data-reveal="curtain"].is-revealed img {
   transform: scale(1);
 }
-.js [data-reveal="line"] {
-  transform: scaleX(0);
+
+/* Line: the observed element keeps its size; its ::after draws in. */
+[data-reveal="line"] {
+  position: relative;
+}
+[data-reveal="line"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
   transform-origin: left;
+}
+.js [data-reveal="line"]::after {
+  transform: scaleX(0);
   transition: transform 1.2s var(--ease-glide);
   transition-delay: var(--reveal-delay, 0s);
 }
-.js [data-reveal="line"].is-revealed {
+.js [data-reveal="line"].is-revealed::after {
   transform: scaleX(1);
 }
 
@@ -439,6 +459,15 @@ html[data-intro="done"] .intro {
 }
 .window-case.is-lit .sheen::after {
   animation: sheen 1.4s var(--ease-sheen);
+}
+
+/* Above-the-fold photos (piece detail): curtain on load, no JS needed. */
+.curtain-in {
+  animation: curtain-in 1.1s var(--ease-curtain) 0.1s both;
+}
+@keyframes curtain-in {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
 }
 
 /* "1990": digits rise one by one. */
