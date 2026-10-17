@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# third-party ads / legally risky source images — never commit or publish
+/assets-source/excluded/

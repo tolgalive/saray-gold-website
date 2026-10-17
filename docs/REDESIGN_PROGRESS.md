@@ -1,0 +1,44 @@
+# Redesign Progress — "Night Window"
+
+Read this first when resuming. Together with `git log` it says exactly where the work is.
+
+- Branch: `approved-luxury-redesign` (never push without the user's request)
+- Full brief: the user's stage prompt (summarised in CLAUDE.md "Current Phase" and docs/DESIGN_SYSTEM.md)
+- Working rule: after each stage, stop, summarise in Turkish, wait for the user's "devam".
+
+## Stages
+
+| # | Stage | Status |
+|---|---|---|
+| 1 | Preparation + design system | **Done — waiting for "devam"** |
+| 2 | Layout (header, TR/EN, footer, mobile menu, contact buttons, page transitions, intro) + Home with motion and name necklace preview | Not started |
+| 3 | Collections, Category, Piece detail, Gallery | Not started |
+| 4 | About, Contact, Privacy, SEO (metadata, hreflang, sitemap, JSON-LD with telephone + geo) | Not started |
+| 5 | Motion polish on all pages + mobile performance | Not started |
+| 6 | Final check: finish-gate PASS/HOLD, Lighthouse mobile score, README "How to edit content" | Not started |
+
+## Stage 1 — done
+
+- Source photos copied into the repo: `assets-source/originals/` (50, committed) and `assets-source/excluded/` (11, gitignored — other brands' ads / legal risk).
+- Language-switch bug: reproduced and fixed. Root cause: `[locale]` holds the root layout, so switching language is always a full page load; `next/link` first made a wasted RSC request, then fell back to a full reload — the click looked dead for seconds (worst on a cold dev server). Fix: plain `<a>` in `LanguageSwitcher.tsx`. Verified: 0 RSC requests, new page ready in ~230ms, both directions. Also fixed: the switcher's `aria-label` hid its visible text from screen readers; added `data-scroll-behavior="smooth"` to `<html>` (Next.js warning).
+- Docs updated with owner-confirmed facts: BUSINESS_INFO.md, MISSING_INFORMATION.md, CLAUDE.md (concept, motion rule, client-side input rule, current phase). `business.ts` updated (new address, landline, coordinates, founding year, services, trust, payment, maps links).
+- Bracelets category added to `categories.ts` (9 categories).
+- Image pipeline: `npm run images` (`scripts/process-images.mjs` + `scripts/images.config.mjs`) → 49 WebP files in `public/images/{pieces,gallery,store}/` + `src/content/data/image-manifest.json` (size + blur placeholder). Crops remove Instagram UI marks, supplier names, campaign text, the luxury-brand pendant, and the discount poster.
+- Temporary logo: Cinzel-based outlined SVG (`public/brand/`, `src/components/brand/logo-paths.ts`), favicon `src/app/icon.svg` + `apple-icon.png`. Old Next.js default favicon removed.
+- Design system written: `docs/DESIGN_SYSTEM.md` (tokens, type, spacing, motion map, components, image map).
+- New npm scripts: `images`, `preview` (production build + start).
+
+## Next: stage 2
+
+1. Install: `gsap @gsap/react lenis @radix-ui/react-dialog @phosphor-icons/react`.
+2. Replace `globals.css` tokens with DESIGN_SYSTEM.md §3–5.
+3. Build `Logo`, `SiteHeader` (+ `LanguageToggle` TR · EN), `MobileMenu`, `SiteFooter`, `FloatingContact`, `Button` family, motion primitives.
+4. Create `src/content/data/pieces.ts` from the image map (DESIGN_SYSTEM.md §8).
+5. Rebuild Home: intro, hero (V-05), collections window, 1990 story (V-06), name necklace preview (pick + test a Turkish-capable script font), services marquee, trust strip, visit + contact.
+6. Rewrite TR/EN dictionaries for the new copy.
+7. Stop checklist: lint, tsc, build; click everything on /tr and /en at 375px and 1280px; screenshots; update this file; commit.
+
+## Open questions for the user
+
+- Which ◆ pieces (DESIGN_SYSTEM.md §8) are diamond? Until answered, Diamond Jewellery shows "coming soon".
+- Google Business listing link (optional — directions already work via coordinates).

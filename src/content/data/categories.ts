@@ -70,6 +70,14 @@ export const categories: Category[] = [
       en: "Other gold products from our range.",
     },
   },
+  {
+    slug: "bracelets",
+    name: { tr: "Bilezikler", en: "Bracelets" },
+    description: {
+      tr: "Bilezik, kelepçe ve bileklik modelleri.",
+      en: "Bangles, cuffs and bracelets.",
+    },
+  },
 ];
 
 /** A short subset used for the homepage "featured collections" teaser. */

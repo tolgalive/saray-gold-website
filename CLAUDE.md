@@ -15,9 +15,11 @@ See [docs/PROJECT_SCOPE.md](docs/PROJECT_SCOPE.md) for objectives/pages/features
 
 ## Technology Requirements
 
-- Framework: Next.js (App Router), to be initialised in a later phase — **not yet installed**.
+- Framework: Next.js 16 (App Router, Turbopack) — installed. This Next.js version has breaking changes vs. older docs (e.g. `middleware` is now `proxy.ts`, `params` are Promises); check `node_modules/next/dist/docs/` before using an unfamiliar API.
 - Language: TypeScript.
-- Styling: a utility-first or component approach suited to a static/catalogue site (final choice recorded in PROJECT_PLAN.md).
+- Styling: Tailwind CSS v4 (CSS-first config in `src/app/globals.css`, no tailwind.config file).
+- Motion: GSAP (ScrollTrigger, SplitText) + Lenis. See `docs/DESIGN_SYSTEM.md`.
+- `[locale]` holds the root layout. Never link between locales with `next/link` — use a plain `<a>` (see `LanguageSwitcher.tsx` for why).
 - No database, no backend API, no authentication in v1. Product/business data lives in local structured files (e.g. JSON/TS) inside the repo.
 - Static-first rendering — the site should be deployable as a static or near-static Next.js site.
 - All code, comments, identifiers, filenames, and commit messages: **English only**, regardless of the site's bilingual content.
@@ -35,27 +37,28 @@ See [docs/PROJECT_SCOPE.md](docs/PROJECT_SCOPE.md) for objectives/pages/features
 
 - Real product names, codes, specifications, and prices **will be added later** — do not invent them now.
 - Never infer or fabricate gold purity, weight, gemstone type, price, certification, or stock availability from a photograph or from category names.
-- Product images will be added later **with the business owner's explicit permission**.
-- Images may eventually be selected manually from the business owner's Instagram, but they must **never be automatically scraped, downloaded in bulk, or pulled programmatically** from Instagram, Facebook, or any third-party source.
-- Until real photography is supplied, use clearly-labelled placeholders — never stock photos presented as if they were this shop's actual inventory.
-- Do not use copyrighted images, third-party brand logos, or any unapproved media anywhere in the project.
+- The owner's own photos (selected manually from his Instagram and supplied by Tolga) are approved. Originals live in `assets-source/originals/`; processed web versions in `public/images/`. `assets-source/excluded/` holds other brands' ads and legally risky images — never publish them (the folder is gitignored).
+- Images must **never be automatically scraped, downloaded in bulk, or pulled programmatically** from Instagram, Facebook, or any third-party source.
+- Categories without approved photos show a "photos coming soon, ask on WhatsApp" state — never stock photos presented as this shop's inventory.
+- Do not use other brands' ads, third-party brand logos, or designs that imitate luxury brands (e.g. visible BVLGARI/Versace marks, Cartier-style bangles).
 
 ## Security and Privacy Rules
 
 - No online payment, shopping cart, shipping, customer accounts, authentication, database, or admin dashboard in v1.
 - No collection of personal data through the site beyond what a visitor voluntarily sends via WhatsApp (which happens outside this codebase, in WhatsApp itself).
 - No forms that submit personal data to this app/server in v1 (no newsletter sign-up, no contact-form backend) unless explicitly scoped later.
+- Client-side-only inputs are allowed when nothing is stored or sent anywhere except a WhatsApp link the visitor chooses to open (e.g. the name necklace preview).
 - Never commit secrets, API keys, or credentials to this repository.
 - Do not scrape or bulk-download content from Instagram/Facebook/Yandex Maps — link to them instead.
 
 ## Design Direction
 
-- Elegant, modern, premium — but trustworthy and restrained, appropriate for a real neighbourhood jewellery shop in Ankara, not a flashy template.
-- Palette: warm white, charcoal, and **restrained** gold accents. Avoid heavy gold gradients or "casino gold" aesthetics.
+- Concept: **"Night Window" (Gece Vitrini)** — the site feels like arriving at the real shop at dusk: black glass, the gold SARAY sign, the lit window full of gold. Full system in [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md).
+- Palette: deep warm black/charcoal, warm ivory, and gold used as light, not as fill. Avoid heavy gold gradients or "casino gold" aesthetics (the only metal gradient allowed is the contained name-necklace plate).
 - Strong mobile-first layout — most visitors will arrive on mobile via Instagram/WhatsApp links.
 - Accessible typography and contrast (meet WCAG AA at minimum).
-- Subtle animations only (e.g. gentle fades/transitions) — no flashy or distracting motion.
-- Avoid visual clutter and generic "luxury template" clichés (e.g. overused serif-on-black-with-gold-foil clichés, stock diamond-sparkle GIFs).
+- Motion: rich but elegant (award-site level) — sign-lighting intro, light sheen signature, masked text reveals, pinned horizontal collections window. Fast on mobile, animate only transform/opacity/clip-path, no custom cursor, everything off under prefers-reduced-motion except simple fades.
+- Avoid generic template clichés: no stock photos, no equal-weight card grids, no gold-foil textures, no diamond-sparkle GIFs.
 
 ## Quality Checks
 
@@ -80,4 +83,16 @@ Explicitly **out of scope** for v1 (do not build even if it seems easy):
 
 ## Current Phase
 
-**Phase 1: project setup and planning only.** Do not run `create-next-app`, install a framework, or write application code until the user explicitly approves moving to implementation. See [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md) for the proposed stack and milestones, and [docs/MISSING_INFORMATION.md](docs/MISSING_INFORMATION.md) for open questions blocking later phases.
+**Redesign ("Night Window"), branch `approved-luxury-redesign`.** Work happens in 6 stages; after each stage stop and wait for the user's "devam". Current status, next step, and open questions are always in [docs/REDESIGN_PROGRESS.md](docs/REDESIGN_PROGRESS.md) — read it first when resuming. Open business questions: [docs/MISSING_INFORMATION.md](docs/MISSING_INFORMATION.md).
+
+Test real behaviour with a production build (`npm run build && npm run start`): on a cold `next dev` server every route compiles on first visit, so clicks can look dead for seconds.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
