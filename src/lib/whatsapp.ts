@@ -1,29 +1,50 @@
 import { business } from "@/content/data/business";
 import type { Locale } from "@/lib/i18n";
 
-const GENERAL_MESSAGE: Record<Locale, string> = {
-  tr: "Merhaba, Saray Gold & Diamond ürünleri hakkında bilgi almak istiyorum.",
-  en: "Hello, I would like information about Saray Gold & Diamond products.",
-};
-
 /**
- * Builds the WhatsApp prefilled message. If `topic` is provided (e.g. a
- * category name), the message asks about that topic specifically; otherwise
- * the general enquiry message is used.
+ * Every prefilled WhatsApp message on the site. No customer data is collected
+ * or stored here — the visitor's own WhatsApp app sends the message.
  */
-export function getWhatsAppMessage(locale: Locale, topic?: string): string {
-  if (!topic) return GENERAL_MESSAGE[locale];
-  return locale === "tr"
-    ? `Merhaba, ${topic} hakkında bilgi almak istiyorum.`
-    : `Hello, I would like information about ${topic}.`;
+export type WhatsAppTopic =
+  | { kind: "general" }
+  | { kind: "category"; category: string }
+  | { kind: "piece"; category: string; id: string }
+  | { kind: "gallery"; id: string }
+  | { kind: "name"; name: string }
+  | { kind: "services" };
+
+export function getWhatsAppMessage(locale: Locale, topic: WhatsAppTopic = { kind: "general" }): string {
+  const tr = locale === "tr";
+  switch (topic.kind) {
+    case "category":
+      return tr
+        ? `Merhaba, ${topic.category} koleksiyonunuz hakkında bilgi almak istiyorum.`
+        : `Hello, I would like information about your ${topic.category} collection.`;
+    case "piece":
+      return tr
+        ? `Merhaba, sitenizdeki ${topic.category} galerisindeki ${topic.id} numaralı ürün hakkında bilgi almak istiyorum.`
+        : `Hello, I would like information about item ${topic.id} in the ${topic.category} gallery on your website.`;
+    case "gallery":
+      return tr
+        ? `Merhaba, sitenizdeki vitrin fotoğraflarından ${topic.id} numaralı karedeki bir parça hakkında bilgi almak istiyorum.`
+        : `Hello, I would like information about a piece in photo ${topic.id} from the window gallery on your website.`;
+    case "name":
+      return tr
+        ? `Merhaba, '${topic.name}' yazılı isim kolyesi hakkında bilgi almak istiyorum.`
+        : `Hello, I would like information about a name necklace with '${topic.name}'.`;
+    case "services":
+      return tr
+        ? "Merhaba, mağazanızdaki hizmetler hakkında bilgi almak istiyorum."
+        : "Hello, I would like information about the services in your store.";
+    default:
+      return tr
+        ? "Merhaba, Saray Gold & Diamond ürünleri hakkında bilgi almak istiyorum."
+        : "Hello, I would like information about Saray Gold & Diamond products.";
+  }
 }
 
-/**
- * Builds a wa.me click-to-chat URL using the confirmed international-format
- * number (no "+", no spaces). No customer data is collected or stored by
- * this site — the entire conversation happens inside WhatsApp.
- */
-export function getWhatsAppUrl(locale: Locale, topic?: string): string {
+/** wa.me click-to-chat URL with the confirmed number in international format (no "+", no spaces). */
+export function getWhatsAppUrl(locale: Locale, topic?: WhatsAppTopic): string {
   const message = getWhatsAppMessage(locale, topic);
   return `https://wa.me/${business.whatsapp.internationalNumber}?text=${encodeURIComponent(message)}`;
 }

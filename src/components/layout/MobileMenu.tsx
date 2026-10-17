@@ -1,115 +1,130 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import * as Dialog from "@radix-ui/react-dialog";
+import { List, Phone, WhatsappLogo, X } from "@phosphor-icons/react";
+import { Logo } from "@/components/brand/Logo";
+import { LanguageToggle } from "@/components/layout/LanguageToggle";
 import type { Locale } from "@/lib/i18n";
-import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
-import { WhatsAppButton } from "@/components/whatsapp/WhatsAppButton";
 
-type MobileNavLink = {
-  key: string;
-  href: string;
-  label: string;
-};
-
-type MobileMenuProps = {
+export type MobileMenuProps = {
   locale: Locale;
-  links: MobileNavLink[];
+  homeHref: string;
+  homeLabel: string;
+  links: { key: string; href: string; label: string }[];
+  languageLabels: { language: string; switchToTurkish: string; switchToEnglish: string };
+  menuLabel: string;
   openLabel: string;
   closeLabel: string;
-  menuLabel: string;
-  languageLabel: string;
-  languageSwitchToLabel: string;
+  whatsappUrl: string;
   whatsappLabel: string;
-  whatsappNewTabNote: string;
+  callHref: string;
+  callLabel: string;
+  newTabHint: string;
+  address: string;
+  hoursLine: string;
 };
 
-export function MobileMenu({
-  locale,
-  links,
-  openLabel,
-  closeLabel,
-  menuLabel,
-  languageLabel,
-  languageSwitchToLabel,
-  whatsappLabel,
-  whatsappNewTabNote,
-}: MobileMenuProps) {
-  const [open, setOpen] = useState(false);
-  const toggleRef = useRef<HTMLButtonElement>(null);
-  const panelId = "mobile-menu-panel";
-
-  useEffect(() => {
-    if (!open) return;
-
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setOpen(false);
-        toggleRef.current?.focus();
-      }
-    }
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [open]);
+/**
+ * Full-screen menu for phones and tablets. Radix Dialog gives focus trap,
+ * Escape to close, scroll lock and focus return to the trigger.
+ */
+export function MobileMenu(props: MobileMenuProps) {
+  const {
+    locale,
+    homeHref,
+    homeLabel,
+    links,
+    languageLabels,
+    menuLabel,
+    openLabel,
+    closeLabel,
+    whatsappUrl,
+    whatsappLabel,
+    callHref,
+    callLabel,
+    newTabHint,
+    address,
+    hoursLine,
+  } = props;
 
   return (
-    <div className="md:hidden">
-      <button
-        ref={toggleRef}
-        type="button"
-        aria-expanded={open}
-        aria-controls={panelId}
-        aria-label={open ? closeLabel : openLabel}
-        onClick={() => setOpen((value) => !value)}
-        className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-text"
+    <Dialog.Root>
+      <Dialog.Trigger
+        className="flex size-11 items-center justify-center rounded-full border border-smoke text-ivory transition-colors duration-300 hover:border-gold hover:text-gold lg:hidden"
+        aria-label={openLabel}
       >
-        <span className="sr-only">{open ? closeLabel : openLabel}</span>
-        {open ? (
-          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.75} aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
-          </svg>
-        ) : (
-          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.75} aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
-          </svg>
-        )}
-      </button>
-
-      {open ? (
-        <nav
-          id={panelId}
-          aria-label={menuLabel}
-          className="absolute inset-x-0 top-full z-30 border-t border-border bg-warm-white px-5 py-6 shadow-lg shadow-charcoal/5"
+        <List size={20} weight="light" aria-hidden="true" />
+      </Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Content
+          aria-describedby={undefined}
+          className="menu-panel fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-night px-6 pb-10 pt-6 text-ivory"
         >
-          <ul className="flex flex-col gap-1">
-            {links.map((link) => (
-              <li key={link.key}>
-                <a
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-lg px-3 py-3 text-base font-medium text-charcoal hover:bg-warm-white-soft"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-6 flex flex-col gap-4 border-t border-border pt-6">
-            <LanguageSwitcher
-              locale={locale}
-              label={languageLabel}
-              switchToLabel={languageSwitchToLabel}
-              className="self-start"
-            />
-            <WhatsAppButton
-              locale={locale}
-              label={whatsappLabel}
-              newTabNote={whatsappNewTabNote}
-              className="w-full justify-center"
-            />
+          <Dialog.Title className="sr-only">{menuLabel}</Dialog.Title>
+          <div className="flex items-center justify-between">
+            <Dialog.Close asChild>
+              <Link href={homeHref} className="py-2 text-gold">
+                <Logo variant="horizontal" title="" className="h-8 w-auto" />
+                <span className="sr-only">{homeLabel}</span>
+              </Link>
+            </Dialog.Close>
+            <Dialog.Close
+              className="flex size-11 items-center justify-center rounded-full border border-smoke transition-colors hover:border-gold hover:text-gold"
+              aria-label={closeLabel}
+            >
+              <X size={20} weight="light" aria-hidden="true" />
+            </Dialog.Close>
           </div>
-        </nav>
-      ) : null}
-    </div>
+
+          <nav aria-label={menuLabel} className="mt-14">
+            <ul className="space-y-1">
+              {links.map((link, index) => (
+                <li key={link.key} className="menu-link overflow-hidden" style={{ ["--line-index" as string]: index }}>
+                  <span>
+                    <Dialog.Close asChild>
+                      <Link href={link.href} className="flex min-h-14 items-center text-display-m text-ivory hover:text-gold">
+                        {link.label}
+                      </Link>
+                    </Dialog.Close>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="mt-auto space-y-6 pt-12">
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-gold px-6 font-medium text-night"
+              >
+                <WhatsappLogo aria-hidden="true" size={20} weight="light" />
+                {whatsappLabel}
+                <span className="sr-only">{newTabHint}</span>
+              </a>
+              <a
+                href={callHref}
+                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-gold/60 px-6 text-ivory"
+              >
+                <Phone aria-hidden="true" size={20} weight="light" />
+                {callLabel}
+              </a>
+            </div>
+            <div className="h-px bg-smoke" />
+            <div className="flex items-end justify-between gap-6 text-sm text-stone">
+              <p>
+                {address}
+                <br />
+                {hoursLine}
+              </p>
+              <LanguageToggle locale={locale} labels={languageLabels} />
+            </div>
+          </div>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }

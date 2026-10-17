@@ -1,66 +1,126 @@
 {
   "meta": {
     "siteName": "Saray Gold & Diamond",
-    "defaultTitle": "Saray Gold & Diamond | Ankara Kuyumcu",
-    "defaultDescription": "Saray Gold & Diamond, Ankara Çankaya'da altın, pırlanta ve yatırım altını ürünleri sunan bir kuyumcudur. Güncel bilgi için WhatsApp'tan ulaşın.",
-    "homeTitle": "Saray Gold & Diamond | Altın ve Pırlanta Mücevher, Ankara",
-    "homeDescription": "Ankara Çankaya'da altın takı, pırlanta mücevher, alyans ve yatırım altını. Ürün bilgisi için WhatsApp'tan iletişime geçin."
+    "defaultTitle": "Saray Gold & Diamond — Çankaya, Ankara Kuyumcu",
+    "defaultDescription": "1990'dan bu yana Çankaya, Ankara'da altın, pırlanta ve yatırım altını. Beğendiğiniz parçayı WhatsApp'tan sorun.",
+    "home": {
+      "title": "Saray Gold & Diamond — Altın ve Pırlanta, Ankara",
+      "description": "1990'dan bu yana Çankaya, Ankara'da altın takılar, pırlanta, bilezikler ve yatırım altını. Koleksiyonlara göz atın, beğendiğiniz parçayı WhatsApp'tan sorun."
+    },
+    "collections": {
+      "title": "Koleksiyonlar",
+      "description": "Saray Gold & Diamond'dan kolyeler, bilezikler, yüzükler, takımlar ve pırlanta mücevherler. Çankaya, Ankara."
+    },
+    "gallery": {
+      "title": "Vitrin",
+      "description": "Saray Gold & Diamond mağazasından kareler: vitrin, büstler ve kolye ucu tepsileri. Çankaya, Ankara."
+    },
+    "about": {
+      "title": "Hakkımızda",
+      "description": "Saray Gold & Diamond 1990'da kuruldu. Çankaya'daki mağazamızda altın, pırlanta, tamir, yüzük ölçü ayarı ve özel sipariş."
+    },
+    "contact": {
+      "title": "İletişim",
+      "description": "Saray Gold & Diamond adres, çalışma saatleri, telefon ve WhatsApp bilgileri. Çankaya, Ankara."
+    },
+    "privacy": {
+      "title": "Gizlilik",
+      "description": "Saray Gold & Diamond sitesinin verilerinizle ne yaptığı: hiçbir veri toplamaz."
+    }
+  },
+  "common": {
+    "skipToContent": "İçeriğe geç",
+    "askOnWhatsApp": "WhatsApp'tan sor",
+    "whatsapp": "WhatsApp",
+    "call": "Ara",
+    "callStore": "Mağazayı ara",
+    "directions": "Yol tarifi al",
+    "visitStore": "Mağazamızı ziyaret edin",
+    "seeCollections": "Koleksiyonları gör",
+    "allCollections": "Tüm koleksiyonlar",
+    "newTab": "(yeni sekmede açılır)",
+    "priceNotice": "Güncel fiyat için WhatsApp’tan iletişime geçin.",
+    "code": "Kod",
+    "pieceCountOne": "{count} parça",
+    "pieceCountOther": "{count} parça",
+    "comingSoon": "Fotoğraflar yakında",
+    "comingSoonBody": "Bu koleksiyonu mağazamızda görebilir ya da WhatsApp'tan sorabilirsiniz.",
+    "closed": "Kapalı",
+    "openNow": "Şu an açık · Kapanış {time}",
+    "closedNow": "Şu an kapalı · Açılış {day} {time}",
+    "today": "bugün",
+    "tomorrow": "yarın"
   },
   "nav": {
-    "home": "Anasayfa",
-    "categories": "Koleksiyonlar",
+    "home": "Ana sayfa",
+    "collections": "Koleksiyonlar",
+    "gallery": "Vitrin",
     "about": "Hakkımızda",
-    "visit": "Ziyaret Edin",
     "contact": "İletişim",
+    "menu": "Menü",
     "openMenu": "Menüyü aç",
     "closeMenu": "Menüyü kapat",
-    "menuLabel": "Ana menü"
+    "mainNav": "Ana menü",
+    "language": "Dil",
+    "switchToTurkish": "Türkçe",
+    "switchToEnglish": "English"
   },
-  "language": {
-    "switchTo": "English",
-    "current": "Türkçe",
-    "label": "Dil seçimi"
+  "intro": {
+    "skip": "Geç"
   },
-  "hero": {
-    "eyebrow": "Çankaya, Ankara",
-    "title": "Altın ve Pırlantada Zarif Seçimler",
-    "subtitle": "Alyanstan yatırım altınına, günlük kullanımdan özel günlere; geniş bir altın ve pırlanta mücevher yelpazesi.",
-    "ctaWhatsapp": "WhatsApp'tan Sorun",
-    "ctaCategories": "Koleksiyonlara Göz Atın"
+  "home": {
+    "hero": {
+      "headline": ["1990'dan bu yana", "altın, en güzel", "ışığında."],
+      "lead": "Çankaya'daki mağazamızda altın, pırlanta ve yatırım altını. Beğendiğiniz parçayı WhatsApp'tan sorun, mağazada birlikte bakalım.",
+      "imageAlt": "Saray Gold & Diamond vitrini: sıra sıra asılı bilezikler ve büstlerde kolyeler"
+    },
+    "collections": {
+      "title": "Vitrinde neler var?",
+      "lead": "Her koleksiyonun kendi bölmesi var. Birini açın, beğendiğiniz parçayı bulun ve kodunu yazarak bize sorun.",
+      "open": "Aç"
+    },
+    "story": {
+      "years": "{years} yıl",
+      "title": "1990'da kurulduk.",
+      "body": "Saray Gold & Diamond 1990'da kuruldu. O günden bu yana altın ve pırlanta sunuyoruz; bugün sizi Çankaya'daki mağazamızda ağırlıyoruz. Altının ışığı değişmedi, biz de onu en güzel hâliyle göstermeye devam ediyoruz.",
+      "imageAlt": "Saray Gold & Diamond tabelası: siyah cam üzerinde altın harfler"
+    },
+    "name": {
+      "title": "İsminiz, altında.",
+      "lead": "Mağazamızda isim kolyesi yapıyoruz. Bir isim yazın, nasıl görünebileceğine bakın.",
+      "inputLabel": "İsim",
+      "inputHint": "En fazla 14 harf.",
+      "defaultName": "Elif",
+      "empty": "Önizleme için bir isim yazın.",
+      "cta": "Bu tasarımı WhatsApp'tan sor",
+      "note": "Temsili önizlemedir. Model, yazı tipi ve ölçü mağazada birlikte belirlenir.",
+      "previewLabel": "İsim kolyesi önizlemesi: {name}"
+    },
+    "services": {
+      "title": "Mağazamızda ayrıca",
+      "lead": "Takınızı getirin ya da neye ihtiyacınız olduğunu WhatsApp'tan yazın.",
+      "cta": "Hizmetler için yazın"
+    },
+    "visit": {
+      "title": "Yakından görmek için bekleriz.",
+      "imageAlt": "Saray Gold & Diamond vitrini, önden"
+    }
   },
-  "priceNotice": {
-    "message": "Güncel fiyat için WhatsApp’tan iletişime geçin."
+  "services": {
+    "repair": "Tamir",
+    "ringResizing": "Yüzük ölçü ayarı",
+    "customOrders": "Özel sipariş",
+    "nameEngraving": "İsim yazdırma",
+    "goldExchange": "Altın bozdurma",
+    "goldTrading": "Altın alım satım"
   },
-  "featuredCollections": {
-    "eyebrow": "Öne Çıkanlar",
-    "title": "Seçkin Koleksiyonlar",
-    "subtitle": "Ürün yelpazemizden bir kesit."
-  },
-  "featuredProducts": {
-    "eyebrow": "Vitrinden",
-    "title": "Örnek Ürünler",
-    "subtitle": "Gerçek ürün görselleri ve detayları mağaza sahibinin onayıyla yakında eklenecektir.",
-    "exampleBadge": "Örnek ürün",
-    "detailsPending": "Detaylar yakında"
-  },
-  "craftsmanship": {
-    "eyebrow": "Saray Gold & Diamond",
-    "title": "Altın ve Pırlanta Dünyası",
-    "body": "Saray Gold & Diamond, alyanstan yüzüğe, kolyeden küpeye, yatırım altınından sarrafiyeye kadar geniş bir altın ve pırlanta mücevher seçkisi sunar. Ankara Çankaya'daki mağazamızdaki ürünlerimiz hakkında bilgi almak için bizimle WhatsApp üzerinden iletişime geçebilirsiniz."
-  },
-  "categoryOverview": {
-    "eyebrow": "Ürün Grupları",
-    "title": "Koleksiyonlarımız",
-    "subtitle": "Sunduğumuz altın ve pırlanta ürün grupları.",
-    "askAbout": "hakkında sorun"
-  },
-  "visitUs": {
-    "eyebrow": "Mağazamız",
-    "title": "Bizi Ziyaret Edin",
-    "addressLabel": "Adres",
-    "hoursLabel": "Çalışma Saatleri",
-    "mapLinkLabel": "Yandex Haritalar'da Görüntüle",
-    "closed": "Kapalı"
+  "trust": {
+    "title": "Bizden alışverişte",
+    "invoice": "Her satış faturalı",
+    "diamondCertificate": "Pırlanta sertifikası",
+    "guarantee": "Bizden aldığınız ürünler garantilidir.",
+    "exchange": "Kullanılmamış ürünlerde değişim",
+    "payment": "Kredi kartı ve nakit"
   },
   "days": {
     "monday": "Pazartesi",
@@ -71,32 +131,92 @@
     "saturday": "Cumartesi",
     "sunday": "Pazar"
   },
-  "contactCta": {
-    "title": "Sorularınız mı var?",
-    "subtitle": "Ürünlerimiz hakkında en hızlı yanıtı WhatsApp üzerinden alabilirsiniz.",
-    "ctaWhatsapp": "WhatsApp'tan Yazın",
-    "socialLabel": "Bizi takip edin"
+  "hours": {
+    "title": "Çalışma saatleri",
+    "weekdays": "Pazartesi – Cumartesi",
+    "sunday": "Pazar"
+  },
+  "contactInfo": {
+    "address": "Adres",
+    "landline": "Mağaza",
+    "mobile": "Cep / WhatsApp",
+    "social": "Bizi takip edin",
+    "yandex": "Yandex Haritalar'da aç"
+  },
+  "collectionsPage": {
+    "title": "Koleksiyonlar",
+    "lead": "Beğendiğiniz bir parça mı var? Kodunu WhatsApp'tan yazın, size bilgi verelim."
+  },
+  "categoryPage": {
+    "askCategory": "Bu koleksiyonu sor",
+    "breadcrumb": "Sayfa yolu"
+  },
+  "piecePage": {
+    "alsoIn": "Şu koleksiyonlarda da",
+    "related": "{category} koleksiyonundan",
+    "imageAlt": "{name}, kod {id}",
+    "provisional": "Koleksiyon bilgisi henüz kesinleşmedi."
+  },
+  "galleryPage": {
+    "title": "Vitrin",
+    "lead": "Mağazamızdan kareler: vitrin, büstler ve kolye ucu tepsileri. Büyük görmek için bir fotoğrafa dokunun.",
+    "open": "{id} fotoğrafını aç",
+    "close": "Kapat",
+    "previous": "Önceki fotoğraf",
+    "next": "Sonraki fotoğraf",
+    "askPhoto": "Bu fotoğraftaki bir parçayı sor",
+    "position": "{current} / {total}"
+  },
+  "aboutPage": {
+    "title": "Hakkımızda",
+    "headline": ["Saray Gold & Diamond,", "1990'dan bu yana."],
+    "lead": "Altın takılar, pırlanta, bilezikler ve yatırım altını; Çankaya'daki mağazamızda bir arada.",
+    "storeTitle": "Mağazamız",
+    "storeBody": "Bizi Turan Güneş Bulvarı'nda, Selin İş Merkezi'nde bulabilirsiniz. Parçaları yakından görmek, denemek ve aklınızdaki her şeyi sormak için uğrayın.",
+    "storeImageAlt": "Saray vitrininden yakın plan: bilezik sıraları ve kolyeler",
+    "heroImageAlt": "Saray Gold & Diamond vitrini, gündüz"
+  },
+  "contactPage": {
+    "title": "İletişim",
+    "lead": "Bize WhatsApp'tan yazın, mağazayı arayın ya da doğrudan uğrayın.",
+    "imageAlt": "Saray Gold & Diamond vitrini, önden"
+  },
+  "privacyPage": {
+    "title": "Gizlilik",
+    "updated": "Son güncelleme: Ekim 2026",
+    "sections": [
+      {
+        "title": "Veri toplanmaz",
+        "body": "Bu site kişisel veri toplamaz, saklamaz ve kimseyle paylaşmaz. Çerez, analitik veya ziyaretçi takibi kullanmaz. Açılış animasyonunun her ziyarette bir kez gösterilmesi için yalnızca kendi tarayıcınızda küçük bir ayar (sessionStorage) tutulur; bu bilgi bize gönderilmez."
+      },
+      {
+        "title": "İsim kolyesi önizlemesi",
+        "body": "Önizlemeye yazdığınız isim sadece tarayıcınızda işlenir; hiçbir yere kaydedilmez veya gönderilmez. \"Bu tasarımı WhatsApp'tan sor\" butonuna dokunursanız isim, WhatsApp'ta kendinizin göndereceği mesaja eklenir."
+      },
+      {
+        "title": "WhatsApp ve telefon",
+        "body": "Bize WhatsApp'tan veya telefonla ulaştığınızda paylaştığınız bilgileri yalnızca talebinize yanıt vermek için kullanırız. WhatsApp mesajları ayrıca WhatsApp'ın kendi gizlilik koşullarına tabidir."
+      },
+      {
+        "title": "Diğer sitelere bağlantılar",
+        "body": "Instagram, Facebook, Google Haritalar ve Yandex Haritalar bağlantıları bu platformları açar; orada kendi gizlilik politikaları geçerlidir."
+      },
+      {
+        "title": "Sorularınız için",
+        "body": "Bizi 0312 442 74 82 numarasından arayabilir ya da +90 536 564 28 90 numarasına WhatsApp'tan yazabilirsiniz."
+      }
+    ]
   },
   "footer": {
-    "description": "Saray Kuyumculuk Ankara — Çankaya, Ankara'da altın ve pırlanta mücevher.",
-    "navTitle": "Sayfalar",
-    "contactTitle": "İletişim",
-    "hoursTitle": "Çalışma Saatleri",
-    "socialTitle": "Sosyal Medya",
+    "tagline": "1990'dan bu yana Çankaya, Ankara'da altın ve pırlanta.",
+    "pages": "Sayfalar",
+    "contact": "İletişim",
     "rights": "Tüm hakları saklıdır.",
-    "priceNote": "Fiyatlar için WhatsApp'tan bize ulaşın."
-  },
-  "whatsapp": {
-    "buttonLabel": "WhatsApp",
-    "floatingLabel": "WhatsApp'tan yazın",
-    "newTabNote": "(yeni sekmede açılır)"
-  },
-  "common": {
-    "openInNewTab": "yeni sekmede açılır"
+    "privacy": "Gizlilik"
   },
   "notFound": {
     "title": "Sayfa bulunamadı",
     "body": "Aradığınız sayfa bulunamadı ya da desteklenmeyen bir dil bağlantısı kullandınız.",
-    "backHome": "Anasayfaya dön"
+    "backHome": "Ana sayfaya dön"
   }
 }

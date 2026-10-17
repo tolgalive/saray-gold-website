@@ -1,91 +1,131 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Geist } from "next/font/google";
-import { Cormorant_Garamond } from "next/font/google";
+import { Cormorant_Garamond, Geist, Great_Vibes } from "next/font/google";
 import "@/app/globals.css";
-import { locales, resolveLocaleSafe, getDictionary } from "@/lib/i18n";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-import { WhatsAppFloatingButton } from "@/components/whatsapp/WhatsAppFloatingButton";
+import { getDictionary, locales, resolveLocaleSafe } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/metadata";
+import { routes } from "@/lib/routes";
+import { getWhatsAppUrl } from "@/lib/whatsapp";
+import { business } from "@/content/data/business";
+import { navItems } from "@/content/data/navigation";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { FloatingContact } from "@/components/layout/FloatingContact";
+import { IntroOverlay } from "@/components/motion/IntroOverlay";
+import { RevealObserver } from "@/components/motion/RevealObserver";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
+// latin-ext is required for Turkish (ğ ş ı İ); without it those letters fall back to another font.
+const geist = Geist({ variable: "--font-geist", subsets: ["latin", "latin-ext"] });
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["500", "600"],
 });
+const greatVibes = Great_Vibes({
+  variable: "--font-great-vibes",
+  subsets: ["latin", "latin-ext"],
+  weight: "400",
+});
+
+/**
+ * Runs before first paint: marks JS as available (reveal styles) and decides
+ * whether the sign-lighting intro plays (first visit per session, motion allowed).
+ * "done" is set only after every hero animation has finished (~4.2s), because
+ * it removes the intro delay — changing it earlier would make running
+ * animations jump. Pages opened later then animate without the delay.
+ */
+const HEAD_SCRIPT = `(function(){var d=document.documentElement;d.classList.add('js');try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('saray-intro')){d.setAttribute('data-intro','play');sessionStorage.setItem('saray-intro','1');setTimeout(function(){d.setAttribute('data-intro','done')},4500);}}catch(e){}})();`;
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
+
+export const viewport: Viewport = {
+  themeColor: "#0e0d0b",
+  colorScheme: "dark",
+};
 
 type LocaleLayoutProps = {
   children: ReactNode;
   params: Promise<{ locale: string }>;
 };
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const locale = await resolveLocaleSafe(params);
-  const dictionary = getDictionary(locale);
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://saraygolddiamond.com";
-
+  const { meta } = getDictionary(locale);
   return {
-    metadataBase: new URL(siteUrl),
-    title: {
-      default: dictionary.meta.defaultTitle,
-      template: `%s | ${dictionary.meta.siteName}`,
-    },
-    description: dictionary.meta.defaultDescription,
-    alternates: {
-      canonical: `/${locale}`,
-      languages: {
-        tr: "/tr",
-        en: "/en",
-      },
-    },
-    openGraph: {
-      siteName: dictionary.meta.siteName,
-      locale: locale === "tr" ? "tr_TR" : "en_US",
-      type: "website",
-    },
+    ...pageMetadata({ locale, path: "", title: meta.defaultTitle, description: meta.defaultDescription, absoluteTitle: true }),
+    title: { default: meta.defaultTitle, template: `%s | ${meta.siteName}` },
+    applicationName: meta.siteName,
   };
 }
 
 export default async function LocaleLayout({ children, params }: LocaleLayoutProps) {
   const locale = await resolveLocaleSafe(params);
   const dictionary = getDictionary(locale);
+  const { nav, common, intro, hours } = dictionary;
+  const whatsappUrl = getWhatsAppUrl(locale);
+  const weekday = business.hours.find((entry) => entry.day === "monday");
+
+  const links = navItems.map((item) => ({ key: item.key, href: item.href(locale), label: nav[item.key] }));
 
   return (
     <html
       lang={locale}
       data-scroll-behavior="smooth"
-      className={`${geistSans.variable} ${cormorant.variable} h-full antialiased`}
+      className={`${geist.variable} ${cormorant.variable} ${greatVibes.variable}`}
+      suppressHydrationWarning
     >
-      <body className="flex min-h-full flex-col bg-warm-white text-charcoal">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }} />
+      </head>
+      <body className="min-h-dvh bg-night text-ivory">
+        <div id="top-sentinel" aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-24" />
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-charcoal focus:px-4 focus:py-2 focus:text-warm-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-gold focus:px-5 focus:py-3 focus:text-night"
         >
-          {locale === "tr" ? "İçeriğe geç" : "Skip to content"}
+          {common.skipToContent}
         </a>
-        <Header locale={locale} dictionary={dictionary} />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <Footer locale={locale} dictionary={dictionary} />
-        <WhatsAppFloatingButton
+        <IntroOverlay skipLabel={intro.skip} />
+        <SiteHeader
           locale={locale}
-          label={dictionary.whatsapp.floatingLabel}
-          newTabNote={dictionary.whatsapp.newTabNote}
+          homeHref={routes.home(locale)}
+          homeLabel={`${business.name} — ${nav.home}`}
+          navLabel={nav.mainNav}
+          links={links}
+          whatsappUrl={whatsappUrl}
+          whatsappLabel={common.whatsapp}
+          newTabHint={common.newTab}
+          languageLabels={{
+            language: nav.language,
+            switchToTurkish: nav.switchToTurkish,
+            switchToEnglish: nav.switchToEnglish,
+          }}
+          menu={{
+            menuLabel: nav.menu,
+            openLabel: nav.openMenu,
+            closeLabel: nav.closeMenu,
+            whatsappUrl,
+            whatsappLabel: common.askOnWhatsApp,
+            callHref: `tel:${business.phone.landline.tel}`,
+            callLabel: common.callStore,
+            newTabHint: common.newTab,
+            address: business.address.full,
+            hoursLine: `${hours.weekdays} ${weekday?.open}–${weekday?.close}`,
+          }}
         />
+        <main id="main-content">{children}</main>
+        <SiteFooter locale={locale} dictionary={dictionary} />
+        <FloatingContact
+          locale={locale}
+          whatsappLabel={common.whatsapp}
+          callLabel={common.call}
+          newTabHint={common.newTab}
+        />
+        <RevealObserver />
+        <SmoothScroll />
       </body>
     </html>
   );

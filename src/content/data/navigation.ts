@@ -1,18 +1,12 @@
-/**
- * Primary navigation. Phase 2 ships a single homepage, so items are anchors
- * into homepage sections. Labels come from the dictionary (dictionaries/tr.json,
- * en.json, "nav" namespace) — this file only defines structure, not text.
- */
-export type NavItemKey = "categories" | "about" | "visit" | "contact";
+import type { Locale } from "@/lib/i18n";
+import { routes } from "@/lib/routes";
 
-export type NavItem = {
-  key: NavItemKey;
-  href: string;
-};
+/** Primary navigation. Labels come from the dictionary ("nav" namespace). */
+export type NavItemKey = "collections" | "gallery" | "about" | "contact";
 
-export const navItems: NavItem[] = [
-  { key: "categories", href: "#collections" },
-  { key: "about", href: "#about" },
-  { key: "visit", href: "#visit" },
-  { key: "contact", href: "#contact" },
+export const navItems: { key: NavItemKey; href: (locale: Locale) => string }[] = [
+  { key: "collections", href: routes.collections },
+  { key: "gallery", href: routes.gallery },
+  { key: "about", href: routes.about },
+  { key: "contact", href: routes.contact },
 ];

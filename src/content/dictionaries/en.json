@@ -1,66 +1,126 @@
 {
   "meta": {
     "siteName": "Saray Gold & Diamond",
-    "defaultTitle": "Saray Gold & Diamond | Jewellery Shop in Ankara",
-    "defaultDescription": "Saray Gold & Diamond is a jewellery shop in Çankaya, Ankara offering gold, diamond and investment gold products. Contact us on WhatsApp for current information.",
-    "homeTitle": "Saray Gold & Diamond | Gold & Diamond Jewellery, Ankara",
-    "homeDescription": "Gold jewellery, diamond jewellery, wedding bands and investment gold in Çankaya, Ankara. Contact us on WhatsApp for product information."
+    "defaultTitle": "Saray Gold & Diamond — Jewellery in Çankaya, Ankara",
+    "defaultDescription": "Gold, diamond and investment gold at Saray Gold & Diamond in Çankaya, Ankara, since 1990. Ask about any piece on WhatsApp.",
+    "home": {
+      "title": "Saray Gold & Diamond — Gold and Diamond Jewellery, Ankara",
+      "description": "Gold jewellery, diamonds, bracelets and investment gold in Çankaya, Ankara, since 1990. See our collections and ask about any piece on WhatsApp."
+    },
+    "collections": {
+      "title": "Collections",
+      "description": "Necklaces, bracelets, rings, sets and diamond jewellery from Saray Gold & Diamond in Çankaya, Ankara."
+    },
+    "gallery": {
+      "title": "The Window",
+      "description": "Photos from the Saray Gold & Diamond store in Çankaya, Ankara: the window, the busts and the pendant trays."
+    },
+    "about": {
+      "title": "About",
+      "description": "Saray Gold & Diamond was founded in 1990. Visit our store in Çankaya, Ankara: gold, diamonds, repairs, ring resizing and custom orders."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Address, opening hours, phone and WhatsApp for Saray Gold & Diamond in Çankaya, Ankara."
+    },
+    "privacy": {
+      "title": "Privacy",
+      "description": "How the Saray Gold & Diamond website handles your data: it collects none."
+    }
+  },
+  "common": {
+    "skipToContent": "Skip to content",
+    "askOnWhatsApp": "Ask on WhatsApp",
+    "whatsapp": "WhatsApp",
+    "call": "Call",
+    "callStore": "Call the store",
+    "directions": "Get directions",
+    "visitStore": "Visit our store",
+    "seeCollections": "See the collections",
+    "allCollections": "All collections",
+    "newTab": "(opens in a new tab)",
+    "priceNotice": "Contact us on WhatsApp for the current price.",
+    "code": "Code",
+    "pieceCountOne": "{count} piece",
+    "pieceCountOther": "{count} pieces",
+    "comingSoon": "Photos coming soon",
+    "comingSoonBody": "See this collection in our store, or ask us about it on WhatsApp.",
+    "closed": "Closed",
+    "openNow": "Open now · closes at {time}",
+    "closedNow": "Closed now · opens {day} at {time}",
+    "today": "today",
+    "tomorrow": "tomorrow"
   },
   "nav": {
     "home": "Home",
-    "categories": "Collections",
+    "collections": "Collections",
+    "gallery": "The Window",
     "about": "About",
-    "visit": "Visit Us",
     "contact": "Contact",
+    "menu": "Menu",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "menuLabel": "Main menu"
+    "mainNav": "Main navigation",
+    "language": "Language",
+    "switchToTurkish": "Türkçe",
+    "switchToEnglish": "English"
   },
-  "language": {
-    "switchTo": "Türkçe",
-    "current": "English",
-    "label": "Language selection"
+  "intro": {
+    "skip": "Skip"
   },
-  "hero": {
-    "eyebrow": "Çankaya, Ankara",
-    "title": "Elegant Choices in Gold & Diamond",
-    "subtitle": "From wedding bands to investment gold, everyday pieces to special occasions — a wide range of gold and diamond jewellery.",
-    "ctaWhatsapp": "Ask on WhatsApp",
-    "ctaCategories": "Browse Collections"
+  "home": {
+    "hero": {
+      "headline": ["Since 1990,", "gold in its", "finest light."],
+      "lead": "Gold, diamonds and investment gold at our store in Çankaya, Ankara. Ask about any piece on WhatsApp, then see it with us in the store.",
+      "imageAlt": "The Saray Gold & Diamond window: bangles hanging in rows and necklaces on busts"
+    },
+    "collections": {
+      "title": "What's in the window",
+      "lead": "Every collection has its own case. Open one, find a piece you like, and ask us about it by its code.",
+      "open": "Open"
+    },
+    "story": {
+      "years": "{years} years",
+      "title": "Founded in 1990.",
+      "body": "Saray Gold & Diamond was founded in 1990. Since then we have been offering gold and diamonds, and today we welcome you at our store in Çankaya. The light of gold hasn't changed; we keep showing it at its best.",
+      "imageAlt": "The Saray Gold & Diamond sign: gold letters on black glass"
+    },
+    "name": {
+      "title": "Your name, in gold.",
+      "lead": "We make name necklaces in our store. Type a name and see how it could look.",
+      "inputLabel": "Name",
+      "inputHint": "Up to 14 letters.",
+      "defaultName": "Elif",
+      "empty": "Type a name to see the preview.",
+      "cta": "Ask about this design on WhatsApp",
+      "note": "Illustrative preview. Design, font and size are decided together in store.",
+      "previewLabel": "Name necklace preview: {name}"
+    },
+    "services": {
+      "title": "Also in our store",
+      "lead": "Bring your piece in, or tell us what you need on WhatsApp.",
+      "cta": "Ask about a service"
+    },
+    "visit": {
+      "title": "Come and see it in person.",
+      "imageAlt": "The Saray Gold & Diamond window, front view"
+    }
   },
-  "priceNotice": {
-    "message": "Contact us on WhatsApp for the current price."
+  "services": {
+    "repair": "Repair",
+    "ringResizing": "Ring resizing",
+    "customOrders": "Custom orders",
+    "nameEngraving": "Name engraving",
+    "goldExchange": "Gold exchange",
+    "goldTrading": "Gold buying and selling"
   },
-  "featuredCollections": {
-    "eyebrow": "Highlights",
-    "title": "Featured Collections",
-    "subtitle": "A glimpse of our product range."
-  },
-  "featuredProducts": {
-    "eyebrow": "From the Showcase",
-    "title": "Example Products",
-    "subtitle": "Real product photos and details will be added soon with the store owner's approval.",
-    "exampleBadge": "Example item",
-    "detailsPending": "Details coming soon"
-  },
-  "craftsmanship": {
-    "eyebrow": "Saray Gold & Diamond",
-    "title": "A World of Gold & Diamond",
-    "body": "Saray Gold & Diamond offers a wide selection of gold and diamond jewellery, from wedding bands to rings, necklaces to earrings, investment gold to bullion products. Visit our store in Çankaya, Ankara, or reach out on WhatsApp for information about our products."
-  },
-  "categoryOverview": {
-    "eyebrow": "Product Groups",
-    "title": "Our Collections",
-    "subtitle": "The gold and diamond product groups we offer.",
-    "askAbout": "Ask about"
-  },
-  "visitUs": {
-    "eyebrow": "Our Store",
-    "title": "Visit Us",
-    "addressLabel": "Address",
-    "hoursLabel": "Opening Hours",
-    "mapLinkLabel": "View on Yandex Maps",
-    "closed": "Closed"
+  "trust": {
+    "title": "When you buy from us",
+    "invoice": "Every sale is invoiced",
+    "diamondCertificate": "Diamond certificate",
+    "guarantee": "Products purchased from us are guaranteed.",
+    "exchange": "Exchange on unused products",
+    "payment": "Credit card and cash"
   },
   "days": {
     "monday": "Monday",
@@ -71,28 +131,88 @@
     "saturday": "Saturday",
     "sunday": "Sunday"
   },
-  "contactCta": {
-    "title": "Have a question?",
-    "subtitle": "The fastest way to reach us is on WhatsApp.",
-    "ctaWhatsapp": "Message Us on WhatsApp",
-    "socialLabel": "Follow us"
+  "hours": {
+    "title": "Opening hours",
+    "weekdays": "Monday – Saturday",
+    "sunday": "Sunday"
+  },
+  "contactInfo": {
+    "address": "Address",
+    "landline": "Store",
+    "mobile": "Mobile / WhatsApp",
+    "social": "Follow us",
+    "yandex": "Open in Yandex Maps"
+  },
+  "collectionsPage": {
+    "title": "Collections",
+    "lead": "Found something you like? Send us its code on WhatsApp and we will tell you more."
+  },
+  "categoryPage": {
+    "askCategory": "Ask about this collection",
+    "breadcrumb": "Breadcrumb"
+  },
+  "piecePage": {
+    "alsoIn": "Also in",
+    "related": "More from {category}",
+    "imageAlt": "{name}, code {id}",
+    "provisional": "Collection placement to be confirmed."
+  },
+  "galleryPage": {
+    "title": "The Window",
+    "lead": "Photos from our store: the window, the busts and the pendant trays. Tap a photo to see it larger.",
+    "open": "Open photo {id}",
+    "close": "Close",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "askPhoto": "Ask about a piece in this photo",
+    "position": "{current} of {total}"
+  },
+  "aboutPage": {
+    "title": "About",
+    "headline": ["Saray Gold & Diamond,", "since 1990."],
+    "lead": "Gold jewellery, diamonds, bracelets and investment gold, together in our store in Çankaya, Ankara.",
+    "storeTitle": "Our store",
+    "storeBody": "You can find us at Selin İş Merkezi on Turan Güneş Bulvarı. Come by to see the pieces in person, try them on, and ask us anything.",
+    "storeImageAlt": "Close-up of the Saray window: rows of bangles and necklaces",
+    "heroImageAlt": "The Saray Gold & Diamond window in daylight"
+  },
+  "contactPage": {
+    "title": "Contact",
+    "lead": "Message us on WhatsApp, call the store, or simply drop by.",
+    "imageAlt": "The Saray Gold & Diamond window, front view"
+  },
+  "privacyPage": {
+    "title": "Privacy",
+    "updated": "Last updated: October 2026",
+    "sections": [
+      {
+        "title": "No data collection",
+        "body": "This website does not collect, store or share personal data. It uses no cookies, no analytics and no visitor tracking. The only thing it keeps is a small setting in your own browser (sessionStorage) so the opening animation is shown once per visit; it is never sent to us."
+      },
+      {
+        "title": "Name necklace preview",
+        "body": "The name you type into the preview is processed only in your browser. It is not saved or sent anywhere. If you tap \"Ask about this design on WhatsApp\", the name is added to a message that you send yourself in WhatsApp."
+      },
+      {
+        "title": "WhatsApp and phone",
+        "body": "When you contact us on WhatsApp or by phone, we use what you share only to answer your request. WhatsApp messages are also subject to WhatsApp's own privacy terms."
+      },
+      {
+        "title": "Links to other sites",
+        "body": "Instagram, Facebook, Google Maps and Yandex Maps links open those platforms, where their own privacy policies apply."
+      },
+      {
+        "title": "Questions",
+        "body": "Call us at 0312 442 74 82 or message us on WhatsApp at +90 536 564 28 90."
+      }
+    ]
   },
   "footer": {
-    "description": "Saray Kuyumculuk Ankara — Gold and diamond jewellery in Çankaya, Ankara.",
-    "navTitle": "Pages",
-    "contactTitle": "Contact",
-    "hoursTitle": "Opening Hours",
-    "socialTitle": "Social Media",
+    "tagline": "Gold and diamonds in Çankaya, Ankara, since 1990.",
+    "pages": "Pages",
+    "contact": "Contact",
     "rights": "All rights reserved.",
-    "priceNote": "Contact us on WhatsApp for prices."
-  },
-  "whatsapp": {
-    "buttonLabel": "WhatsApp",
-    "floatingLabel": "Message us on WhatsApp",
-    "newTabNote": "(opens in a new tab)"
-  },
-  "common": {
-    "openInNewTab": "opens in a new tab"
+    "privacy": "Privacy"
   },
   "notFound": {
     "title": "Page not found",

@@ -10,8 +10,20 @@ Read this first when resuming. Together with `git log` it says exactly where the
 
 | # | Stage | Status |
 |---|---|---|
-| 1 | Preparation + design system | **Done — waiting for "devam"** |
-| 2 | Layout (header, TR/EN, footer, mobile menu, contact buttons, page transitions, intro) + Home with motion and name necklace preview | Not started |
+| 1 | Preparation + design system | Done |
+| 2 | Layout (header, TR/EN, footer, mobile menu, contact buttons, page transitions, intro) + Home with motion and name necklace preview | Done |
+
+> After stage 1 the user said "devam, finish the site, take initiative" — stages 2–6 run back to back without stopping (still one commit per stage).
+
+## Stage 2 — done
+
+- Libraries: gsap 3.15 (ScrollTrigger, SplitText), @gsap/react, lenis, @radix-ui/react-dialog, @phosphor-icons/react.
+- `globals.css`: Night Window tokens, fluid type scale, CSS-only intro + hero "lights on", facade bars, reveal styles, light sheen, marquee, page-enter, reduced-motion fallbacks.
+- Layout: `SiteHeader` (floating pill, TR · EN, WhatsApp), `MobileMenu` (Radix Dialog), `SiteFooter`, `FloatingContact` (phone bottom bar), `IntroOverlay`, `RevealObserver`, `SmoothScroll`, `template.tsx`.
+- Home: `Hero`, `CollectionsWindow` (pinned horizontal on desktop), `StorySection` (1990), `NameNecklace` (Great Vibes, latin-ext), `ServicesSection` (marquee), `TrustStrip`, `VisitSection` (OpenStatus in Istanbul time).
+- Data: `pieces.ts` (35 pieces), `gallery.ts`, categories with covers, rewritten TR/EN dictionaries.
+- Bugs found and fixed while testing: ParallaxImage collapsed (relative vs absolute); `.sheen` overrode `absolute` (moved to `@layer components`); `template.tsx` animation with fill "both" broke GSAP pinning (now "backwards"); fonts lacked `latin-ext` (Turkish letters fell back).
+- Note: the hero looks late on `next dev` (compile time); on the production build it is fully lit ~4s after a first visit (intro included).
 | 3 | Collections, Category, Piece detail, Gallery | Not started |
 | 4 | About, Contact, Privacy, SEO (metadata, hreflang, sitemap, JSON-LD with telephone + geo) | Not started |
 | 5 | Motion polish on all pages + mobile performance | Not started |
