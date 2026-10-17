@@ -22,10 +22,12 @@ const cormorant = Cormorant_Garamond({
   subsets: ["latin", "latin-ext"],
   weight: ["500", "600"],
 });
+// Only used by the name necklace preview far below the fold: not preloaded.
 const greatVibes = Great_Vibes({
   variable: "--font-great-vibes",
   subsets: ["latin", "latin-ext"],
   weight: "400",
+  preload: false,
 });
 
 /**

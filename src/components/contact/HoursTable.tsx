@@ -11,7 +11,7 @@ export function HoursTable({ labels, className = "" }: HoursTableProps) {
   return (
     <dl className={`grid grid-cols-[1fr_auto] gap-x-6 gap-y-2 ${className}`}>
       <dt className="whitespace-nowrap">{labels.weekdays}</dt>
-      <dd className="tabular-nums">
+      <dd className="whitespace-nowrap tabular-nums">
         {weekday?.open}–{weekday?.close}
       </dd>
       <dt>{labels.sunday}</dt>

@@ -1,20 +1,34 @@
 import type { MetadataRoute } from "next";
+import { categories } from "@/content/data/categories";
+import { pieces, primaryCategory } from "@/content/data/pieces";
+import { absoluteUrl } from "@/lib/site";
 
+/** Every page in both languages, each with its TR/EN alternates. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://saraygolddiamond.com";
-
-  return [
-    {
-      url: `${siteUrl}/tr`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    {
-      url: `${siteUrl}/en`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
+  const paths: { path: string; priority: number }[] = [
+    { path: "", priority: 1 },
+    { path: "/collections", priority: 0.9 },
+    ...categories.map((category) => ({ path: `/collections/${category.slug}`, priority: 0.8 })),
+    ...pieces.map((piece) => ({ path: `/collections/${primaryCategory(piece)}/${piece.id}`, priority: 0.6 })),
+    { path: "/gallery", priority: 0.7 },
+    { path: "/about", priority: 0.7 },
+    { path: "/contact", priority: 0.8 },
+    { path: "/privacy", priority: 0.2 },
   ];
+
+  const lastModified = new Date();
+  return paths.flatMap(({ path, priority }) =>
+    (["tr", "en"] as const).map((locale) => ({
+      url: absoluteUrl(`/${locale}${path}`),
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority,
+      alternates: {
+        languages: {
+          tr: absoluteUrl(`/tr${path}`),
+          en: absoluteUrl(`/en${path}`),
+        },
+      },
+    }))
+  );
 }

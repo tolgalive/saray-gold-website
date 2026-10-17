@@ -27,6 +27,10 @@ Information still open. Nothing here may be invented — the site uses safe defa
 ### Commercial
 - [ ] **Price display policy** — no prices for now; everything goes to WhatsApp.
 
+### Website texts to review
+- [ ] **Privacy page text** (`privacyPage` in the dictionaries) — written as a short KVKK-style notice; the owner should read it before launch.
+- [ ] **History phrases** — only "founded in 1990" is a fact; the tasteful sentences around it can be rewritten by the owner.
+
 ### Legal / operational
 - [ ] **Business registration details** for the footer, if wanted (registered company name, tax number).
 - [ ] **Domain name and hosting.**

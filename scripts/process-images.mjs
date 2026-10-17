@@ -60,3 +60,27 @@ for (const entry of images) {
 
 await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
 console.log(`\n${images.length} images written. Manifest: ${path.relative(root, manifestPath)}`);
+
+// Social share image (Open Graph, 1200x630): the shop window, darkened on the
+// left, with the stacked logo. Referenced by src/lib/metadata.ts.
+const OG_WIDTH = 1200;
+const OG_HEIGHT = 630;
+const ogDir = path.join(root, "public", "og");
+await mkdir(ogDir, { recursive: true });
+const shade = Buffer.from(
+  `<svg width="${OG_WIDTH}" height="${OG_HEIGHT}"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#0e0d0b" stop-opacity="0.96"/><stop offset="0.5" stop-color="#0e0d0b" stop-opacity="0.78"/><stop offset="1" stop-color="#0e0d0b" stop-opacity="0.15"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`
+);
+const logo = await sharp(path.join(root, "public", "brand", "logo-stacked.svg"), { density: 300 })
+  .resize({ width: 420 })
+  .png()
+  .toBuffer();
+const logoMeta = await sharp(logo).metadata();
+await sharp(path.join(publicDir, "store", "V-01.webp"))
+  .resize(OG_WIDTH, OG_HEIGHT, { fit: "cover", position: "centre" })
+  .composite([
+    { input: shade },
+    { input: logo, left: 110, top: Math.round((OG_HEIGHT - logoMeta.height) / 2) },
+  ])
+  .jpeg({ quality: 84 })
+  .toFile(path.join(ogDir, "og.jpg"));
+console.log("Open Graph image: public/og/og.jpg");

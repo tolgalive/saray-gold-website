@@ -1,114 +1,100 @@
 # Saray Gold & Diamond — Website
 
-Bilingual (Turkish/English) catalogue and local-business website for **Saray Gold & Diamond** (Saray Kuyumculuk Ankara), a jewellery shop in Çankaya, Ankara.
+Bilingual (Turkish / English) catalogue and local-business website for **Saray Gold & Diamond** (Saray Kuyumculuk Ankara), Çankaya, Ankara. Design concept: **"Night Window"** — the site feels like arriving at the real shop at dusk. Full design system: [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md). Project rules: [CLAUDE.md](CLAUDE.md). Work log: [docs/REDESIGN_PROGRESS.md](docs/REDESIGN_PROGRESS.md).
 
-This is Phase 2 of the project: application foundation + first working homepage. See [CLAUDE.md](CLAUDE.md) and [docs/](docs/) for full project rules, scope, and plan.
+No cart, no payment, no database, no forms, no analytics: every enquiry goes to WhatsApp or the phone.
 
-## Installation
-
-```bash
-npm install
-```
-
-Requires Node.js 20+ (built and tested with Node 24).
-
-## Development
+## Commands
 
 ```bash
-npm run dev
+npm install        # once
+npm run dev        # development (http://localhost:3000) — slow on first visit of each page
+npm run preview    # production build + start: use this to see the real speed and animations
+npm run build      # production build only
+npm run lint       # ESLint
+npx tsc --noEmit   # TypeScript check
+npm run images     # re-process photos (see "Photos" below)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) — it redirects to [http://localhost:3000/tr](http://localhost:3000/tr) (Turkish, the default locale). English is at [http://localhost:3000/en](http://localhost:3000/en).
+Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://example.com`) when deploying — canonical links, Open Graph and the sitemap use it.
 
-## Production build
+## Pages
 
-```bash
-npm run build
-npm run start
+| Route | Page |
+|---|---|
+| `/` | Redirects to `/tr` |
+| `/tr`, `/en` | Home: intro, lit window hero, collections window, 1990 story, name necklace preview, services, trust, visit |
+| `/{tr,en}/collections` | All 9 collections |
+| `/{tr,en}/collections/{category}` | One collection (or "photos coming soon") |
+| `/{tr,en}/collections/{category}/{id}` | One piece, e.g. `/tr/collections/necklaces/K-03` — shareable link |
+| `/{tr,en}/gallery` | The Window (Vitrin): store photos with a lightbox |
+| `/{tr,en}/about`, `/contact`, `/privacy` | About, contact, privacy notice |
+
+## How to edit content
+
+### Texts (Turkish and English)
+
+All interface text is in two files with the **same keys**:
+
+- `src/content/dictionaries/tr.json`
+- `src/content/dictionaries/en.json`
+
+Change the sentence in both files. If a key exists in one file but not the other, `npx tsc --noEmit` fails — that is intended.
+
+### Business information
+
+`src/content/data/business.ts` — address, phone numbers, WhatsApp number, opening hours, coordinates, social links, founding year, services, trust points, payment methods. Keep `docs/BUSINESS_INFO.md` in sync.
+
+- **WhatsApp number:** change `whatsapp.displayNumber` and `whatsapp.internationalNumber` (international format, no `+`, no spaces, e.g. `905365642890`). Every WhatsApp button uses it.
+- **Phone:** `phone.landline` (the "Call" buttons) and `phone.mobile`.
+- **Opening hours:** `hours`. The "open now / closed now" line updates itself (Istanbul time).
+- **Google Business link:** fill in `maps.googleListing` when available.
+
+### Photos
+
+1. Put the original photo in `assets-source/originals/` (e.g. `64.jpg`).
+2. Add an entry to `scripts/images.config.mjs`: an `id`, the `source` file name, the `folder` (`pieces`, `gallery` or `store`) and an optional `crop` (fractions trimmed from each edge, used to remove Instagram arrows, logos or text).
+3. Run `npm run images`. This writes the WebP file to `public/images/…`, updates `src/content/data/image-manifest.json` (size + blur placeholder) and regenerates the social share image `public/og/og.jpg`.
+
+Never put other brands' ads or photos with visible luxury-brand logos on the site (see CLAUDE.md). `assets-source/excluded/` is gitignored on purpose.
+
+### Pieces (products)
+
+`src/content/data/pieces.ts` — one line per piece:
+
+```ts
+{ id: "K-13", categories: ["necklaces"], name: { tr: "…", en: "…" }, isPlaceholder: false },
 ```
 
-Other checks:
+- `id` is the code customers quote on WhatsApp and must match the photo id from `images.config.mjs`.
+- The **first** category is the piece's home (its URL); others list it too.
+- Names describe only what is visible. Do not add karat, weight, stone type or price unless the owner confirms it. `price` exists in the type for a future cart but is never displayed.
+- To remove a piece, delete its line (and optionally its photo entry).
+- `needsOwnerCheck: true` marks provisional Diamond Jewellery placements.
 
-```bash
-npm run lint      # ESLint
-npx tsc --noEmit  # TypeScript, no build output
-```
+### Collections
+
+`src/content/data/categories.ts` — name, description and `coverId` (the piece photo that represents the collection). Without `coverId` the collection shows the "photos coming soon" state.
+
+### Logo
+
+Temporary wordmark generated from the Cinzel typeface: `src/components/brand/logo-paths.ts` (used by `Logo.tsx`), `public/brand/*.svg`, favicon `src/app/icon.svg` and `src/app/apple-icon.png`. Replace these when the real logo exists.
 
 ## Folder structure
 
 ```
-src/
-├── proxy.ts                     # Redirects "/" -> "/tr" (Next's proxy/middleware file)
-├── app/
-│   ├── globals.css              # Design tokens (warm white / charcoal / gold) + Tailwind
-│   ├── sitemap.ts                # /sitemap.xml — lists /tr and /en
-│   ├── robots.ts                 # /robots.txt
-│   └── [locale]/                 # Root layout lives here — see "Bilingual routing" below
-│       ├── layout.tsx            # <html>/<body>, fonts, Header, Footer, floating WhatsApp button
-│       ├── page.tsx               # Homepage (hero, collections, categories, hours, contact...)
-│       ├── not-found.tsx          # Bilingual 404 (invalid locale or unknown page)
-│       └── [...rest]/page.tsx     # Catch-all so any unmatched path renders the bilingual 404
-├── components/
-│   ├── layout/                   # Header, Footer, MobileMenu, LanguageSwitcher
-│   ├── ui/                       # Button, Container, Section/SectionHeading
-│   ├── whatsapp/                 # WhatsAppButton, WhatsAppFloatingButton, ChatIcon
-│   ├── catalogue/                # CategoryCard/Grid, ProductCard, PlaceholderGraphic/Badge, PriceNotice
-│   └── home/                     # Homepage sections (Hero, FeaturedCollections, VisitUs, ...)
-├── content/
-│   ├── dictionaries/
-│   │   ├── tr.json                # All Turkish UI text
-│   │   └── en.json                # All English UI text (same key structure as tr.json)
-│   └── data/
-│       ├── business.ts            # Confirmed business info (name, address, hours, WhatsApp, social)
-│       ├── categories.ts          # The 8 confirmed product categories
-│       ├── featured-products.ts   # Homepage placeholder product cards
-│       └── navigation.ts          # Nav item keys + anchor hrefs
-├── lib/
-│   ├── i18n.ts                    # locale list, dictionary loader, locale validation
-│   ├── whatsapp.ts                # Builds wa.me URLs + prefilled messages
-│   └── structured-data.ts         # LocalBusiness (JewelryStore) JSON-LD, confirmed fields only
-└── types/
-    └── catalogue.ts               # Category / Product / LocalizedText types
-
-docs/                              # Planning docs (Phase 1) — business info, scope, plan, open questions
+assets-source/        original photos (excluded/ is gitignored)
+scripts/              image pipeline (npm run images)
+public/brand, images, og
+src/app/[locale]/     pages (the [locale] layout is the root layout)
+src/components/       brand, layout, home, catalogue, contact, motion, ui
+src/content/          dictionaries (tr/en) and data (business, categories, pieces, gallery)
+src/lib/              i18n, routes, whatsapp, metadata, structured data, images, gsap
+docs/                 business info, design system, progress, open questions
 ```
 
-## Bilingual routing
+## Technical notes
 
-- Turkish is the default locale: `/tr`. English is at `/en`.
-- `/` redirects to `/tr` via `src/proxy.ts`.
-- Any other locale (e.g. `/fr`) or unknown path renders the bilingual not-found page — see `src/app/[locale]/not-found.tsx`.
-- The `[locale]` segment layout (`src/app/[locale]/layout.tsx`) is the app's **root layout** (it renders `<html>`/`<body>`) — this is the pattern Next.js recommends for i18n, so there is no separate top-level `app/layout.tsx`.
-
-## Editing language content (Turkish / English text)
-
-All UI strings live in the dictionaries — never hardcoded in components:
-
-- Turkish: [`src/content/dictionaries/tr.json`](src/content/dictionaries/tr.json)
-- English: [`src/content/dictionaries/en.json`](src/content/dictionaries/en.json)
-
-Both files must have the **same keys** — `src/lib/i18n.ts` type-checks `tr.json` against the shape of `en.json` at compile time (`npx tsc --noEmit` will fail if a key is missing).
-
-Category and product **names/descriptions** are not in the dictionaries — they're bilingual fields (`{ tr, en }`) directly in `src/content/data/categories.ts` and `featured-products.ts`, since they're content data rather than interface text.
-
-## Editing business information
-
-Edit [`src/content/data/business.ts`](src/content/data/business.ts) — name, address, opening hours, WhatsApp number, and social links all come from this one file, which mirrors [`docs/BUSINESS_INFO.md`](docs/BUSINESS_INFO.md). Keep both in sync if anything changes. Do not add unconfirmed fields (phone landline, email) — see [`docs/MISSING_INFORMATION.md`](docs/MISSING_INFORMATION.md).
-
-## Replacing products and images
-
-Real products are added incrementally — no rebuild required:
-
-1. Open [`src/content/data/featured-products.ts`](src/content/data/featured-products.ts) or [`categories.ts`](src/content/data/categories.ts).
-2. For a confirmed real product, fill in the real `name`/`description` (both `tr` and `en`) and set `isPlaceholder: false`.
-3. Once the business owner approves a specific photo, save it manually under `public/images/products/<category>/` (create the folder) with a descriptive filename — **never** scrape or bulk-download from Instagram/Facebook.
-4. Set the product's `image` field to that path. Until an `image` is set, the card automatically falls back to the neutral local `PlaceholderGraphic` (`src/components/catalogue/PlaceholderGraphic.tsx`) — no code changes needed.
-5. Do not add `price`, karat, weight, gemstone, or certification fields unless that information has been explicitly confirmed by the business owner (see `docs/MISSING_INFORMATION.md`). The site never displays a price — every product/category CTA opens WhatsApp with the message "Güncel fiyat için WhatsApp'tan iletişime geçin." / "Contact us on WhatsApp for the current price."
-
-## Editing the WhatsApp number
-
-Change `whatsapp.displayNumber` and `whatsapp.internationalNumber` in [`src/content/data/business.ts`](src/content/data/business.ts). `internationalNumber` must stay in international format with **no `+` and no spaces** (e.g. `905365642890`) — it's used directly in the `wa.me` URL built by [`src/lib/whatsapp.ts`](src/lib/whatsapp.ts). Every WhatsApp button on the site (header, floating button, category cards, contact section) goes through this one helper, so changing the number here updates it everywhere.
-
-## What's intentionally not built yet (Phase 2 scope)
-
-Shopping cart, online payment, shipping, authentication, database, admin panel, analytics, a contact-form backend, and Instagram scraping/syncing are all out of scope — see [CLAUDE.md](CLAUDE.md) "First-Version Restrictions" and [docs/PROJECT_SCOPE.md](docs/PROJECT_SCOPE.md).
+- Next.js 16 (App Router), Tailwind CSS v4, GSAP (ScrollTrigger, SplitText), Lenis, Radix Dialog, Phosphor icons.
+- Language links between `/tr` and `/en` must be plain `<a>` tags, not `next/link` — see `LanguageToggle.tsx`.
+- Most animations are CSS (`src/app/globals.css`) and switch off with "reduce motion".
