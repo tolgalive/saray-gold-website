@@ -38,7 +38,11 @@ Read this first when resuming. Together with `git log` it says exactly where the
 6. Rewrite TR/EN dictionaries for the new copy.
 7. Stop checklist: lint, tsc, build; click everything on /tr and /en at 375px and 1280px; screenshots; update this file; commit.
 
+## Decisions after stage 1
+
+- Diamond Jewellery: the user said "decide yourself, we will correct later". Provisionally assigned 10 white-stone pieces: K-09 (cover), K-10, K-11, K-12, B-10, Y-01, Y-04, Y-05, Y-06, Y-07. Left out: Y-03 (coloured stones), Y-02 (fashion-style ring). In `pieces.ts` mark them `needsOwnerCheck: true`. Piece names never say "diamond" — only the category does.
+
 ## Open questions for the user
 
-- Which ◆ pieces (DESIGN_SYSTEM.md §8) are diamond? Until answered, Diamond Jewellery shows "coming soon".
+- Owner to verify the provisional Diamond Jewellery pieces.
 - Google Business listing link (optional — directions already work via coordinates).

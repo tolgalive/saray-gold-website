@@ -134,7 +134,7 @@ Every interactive component ships with hover, focus-visible, active and disabled
 
 ## 8. Image map
 
-IDs are what customers quote on WhatsApp ("K-03"). Prefixes: **K** necklace (kolye), **S** set, **B** bracelet (bilezik), **Y** ring (yüzük), **G** gallery tray, **V** store/window (vitrin). ◆ = diamond-category candidate — the stones cannot be identified from a photo, so the owner decides.
+IDs are what customers quote on WhatsApp ("K-03"). Prefixes: **K** necklace (kolye), **S** set, **B** bracelet (bilezik), **Y** ring (yüzük), **G** gallery tray, **V** store/window (vitrin). ◆ = placed in Diamond Jewellery provisionally (user: "decide yourself, we will correct later"). Stones cannot be identified from a photo — the owner must verify. Piece names never say "diamond"; only the category does.
 
 ### Store and window (high resolution)
 
@@ -159,10 +159,10 @@ IDs are what customers quote on WhatsApp ("K-03"). Prefixes: **K** necklace (kol
 | K-06 | 19 | Necklaces, Bracelets | Curb chain + matching bracelet |
 | K-07 | 20 | Necklaces, Bracelets | Curb chain with stone-set clasp + bracelet |
 | K-08 | 46 | Necklaces | Fine flat chain, worn |
-| K-09 | 52 | Necklaces ◆ | White-stone necklace, worn |
-| K-10 | 53 | Necklaces ◆ | White-stone Y necklace + bracelet, worn |
-| K-11 | 42 | Necklaces ◆ | Circle pendant with baguette stones (pastel background) |
-| K-12 | 43 | Necklaces ◆ | Star pendants with baguette stones (pastel background) |
+| K-09 | 52 | Necklaces, Diamond Jewellery ◆ | White-stone necklace, worn — **Diamond Jewellery cover** |
+| K-10 | 53 | Necklaces, Diamond Jewellery ◆ | White-stone Y necklace + bracelet, worn |
+| K-11 | 42 | Necklaces, Diamond Jewellery ◆ | Circle pendant with baguette stones (pastel background) |
+| K-12 | 43 | Necklaces, Diamond Jewellery ◆ | Star pendants with baguette stones (pastel background) |
 | S-01 | 21 | Gold Jewellery, Necklaces, Earrings | Traditional necklace set — **Gold Jewellery cover** |
 | S-02 | 40 | Gold Jewellery, Necklaces, Earrings | Lattice bead necklace set |
 | S-03 | 26 | Gold Jewellery, Earrings, Bracelets | Braided set: necklace, earrings, bangle, bracelet |
@@ -178,14 +178,14 @@ IDs are what customers quote on WhatsApp ("K-03"). Prefixes: **K** necklace (kol
 | B-07 | 39 | Bracelets | Two mesh bangles with beads |
 | B-08 | 10 | Bracelets | Chunky curb bracelet, worn |
 | B-09 | 55 | Bracelets | Bangle display with lily |
-| B-10 | 44 | Bracelets ◆ | Crossed bangles with baguette stones (pastel background) |
-| Y-01 | 4 | Rings ◆ | Stone-set rings on a leaf |
+| B-10 | 44 | Bracelets, Diamond Jewellery ◆ | Crossed bangles with baguette stones (pastel background) |
+| Y-01 | 4 | Rings, Diamond Jewellery ◆ | Stone-set rings on a leaf |
 | Y-02 | 23 | Rings | Statement ring, worn |
-| Y-03 | 47 | Rings ◆ | Stacked thin rings with coloured stones — **Rings cover** |
-| Y-04 | 48 | Rings ◆ | Three thin rings, star motif |
-| Y-05 | 49 | Rings ◆ | Four stacked rings with baguettes |
-| Y-06 | 50 | Rings ◆ | Three thin rings |
-| Y-07 | 45 | Rings ◆ | Stone-set rings (white illustrated background) |
+| Y-03 | 47 | Rings | Stacked thin rings with coloured stones — **Rings cover** |
+| Y-04 | 48 | Rings, Diamond Jewellery ◆ | Three thin rings, star motif |
+| Y-05 | 49 | Rings, Diamond Jewellery ◆ | Four stacked rings with baguettes |
+| Y-06 | 50 | Rings, Diamond Jewellery ◆ | Three thin rings |
+| Y-07 | 45 | Rings, Diamond Jewellery ◆ | Stone-set rings (white illustrated background) |
 
 ### Gallery trays (gallery only — many pieces per photo, so no piece ID)
 
@@ -200,7 +200,7 @@ G-01 … G-08 (sources 28–35): pendant trays. G-08 shows only the top two rows
 | Rings | 7 | Y-03 |
 | Gold Jewellery | 6 | S-01 |
 | Earrings | 6 | S-04 |
-| Diamond Jewellery | 0 until the owner confirms ◆ pieces | "Coming soon" |
+| Diamond Jewellery | 10 (provisional, owner to verify) | K-09 |
 | Wedding Bands | 0 | "Coming soon" |
 | Investment Gold and Bullion | 0 | "Coming soon" |
 | Other Gold Products | 0 | "Coming soon" |

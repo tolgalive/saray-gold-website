@@ -21,7 +21,7 @@ Information still open. Nothing here may be invented — the site uses safe defa
 
 ### Products
 - [ ] **Real product names, codes, specifications** (karat, weight, stones).
-- [ ] **Which photos show diamond pieces** — Diamond Jewellery stays empty until confirmed.
+- [ ] **Which photos show diamond pieces** — 10 white-stone pieces were placed in Diamond Jewellery provisionally (see DESIGN_SYSTEM.md §8, marked ◆). The owner must verify them.
 - [ ] **New photos** for Wedding Bands, Investment Gold and Bullion, Diamond Jewellery (and more for Rings/Earrings). Owner will provide them after seeing the site.
 
 ### Commercial
