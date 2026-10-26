@@ -1,0 +1,6 @@
+# Not needed to build the site — never upload these to Vercel.
+# assets-source/excluded holds other brands' ads (see CLAUDE.md); originals are only inputs for npm run images.
+assets-source
+.claude
+.next
+node_modules

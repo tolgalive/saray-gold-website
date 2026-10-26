@@ -18,6 +18,14 @@ npm run images     # re-process photos (see "Photos" below)
 
 Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://example.com`) when deploying — canonical links, Open Graph and the sitemap use it.
 
+## Deployment (Vercel)
+
+- Preview site: **https://saray-gold-website.vercel.app** (Vercel project `tolga-kara/saray-gold-website`, Hobby plan — fine for previews; a commercial launch needs a paid plan or another host).
+- Deploy a new version from this folder: `vercel deploy --prod` (Vercel CLI, logged in as the project owner).
+- `NEXT_PUBLIC_SITE_URL` is set in Vercel (Production) to the URL above. Change it when the real domain is connected, then deploy again.
+- `.vercelignore` keeps `assets-source/` (original and excluded photos) out of every upload.
+- Share only the short production URL: the long per-deployment URLs are behind Vercel login (Deployment Protection).
+
 ## Pages
 
 | Route | Page |

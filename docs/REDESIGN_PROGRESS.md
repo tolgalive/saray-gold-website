@@ -56,9 +56,15 @@ Read this first when resuming. Together with `git log` it says exactly where the
 - **Owner demo: PASS.** The first read is the real lit shop window and the SARAY sign; every collection, piece and photo leads to WhatsApp/call/directions; TR/EN, mobile menu, lightbox and keyboard paths verified; WCAG checks 100.
 - **Public launch: HOLD** until: (1) set `NEXT_PUBLIC_SITE_URL` to the real domain (canonical/OG/sitemap currently fall back to localhost); (2) owner confirms the provisional Diamond Jewellery pieces; (3) owner reads the privacy text; (4) optionally reach Lighthouse mobile 85+ (see above).
 
+## Deployment (2026-10-26)
+
+- Live preview for the owner: https://saray-gold-website.vercel.app (Vercel project `tolga-kara/saray-gold-website`, deployed with `vercel deploy --prod` from this branch, not from GitHub).
+- `NEXT_PUBLIC_SITE_URL` set in Vercel Production → canonical, hreflang, OG and sitemap verified on the live site.
+- Verified on the live URL without login: `/` → 307 `/tr`; `/tr`, `/en`, a piece page, gallery, contact 200; unknown page 404; sitemap (100 URLs) and `og/og.jpg` 200.
+
 ## NEXT
 
-Nothing required for the owner demo. Open items are in "Finish gate" above and in docs/MISSING_INFORMATION.md.
+Nothing required for the owner demo. Open user feedback (2026-10-18): descenders of "ğ/g" clipped by masked line reveals; too many WhatsApp repeats; GitHub repo (private first). Open items are in "Finish gate" above and in docs/MISSING_INFORMATION.md.
 
 ## Stage 1 — done
 
