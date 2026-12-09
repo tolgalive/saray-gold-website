@@ -30,7 +30,8 @@ The site is a **static export** (`output: "export"`): `npm run build` writes pla
 - Branded 404: `app/[locale]/404/page.tsx` → `/tr/404.html`, `/en/404.html` (noindex).
 - Images are served as-is (`images.unoptimized`): they are already resized WebP files from `npm run images`.
 - Deploy: `npm run deploy` (first time: `npx wrangler login`). The custom domain is attached in the Cloudflare dashboard (Workers & Pages → saray-gold-website → Settings → Domains & Routes).
-- Old preview: https://saray-gold-website.vercel.app (Vercel Hobby, not for commercial use). Remove the Vercel project once the Cloudflare site is live.
+- Live site: **https://saraykuyumcu.com** (also www.saraykuyumcu.com). Domain registered at Cloudflare Registrar (auto-renew on, renews every December). The site URL for canonical/OG/sitemap is in `.env.production`.
+- Old preview: https://saray-gold-website.vercel.app (Vercel Hobby, not for commercial use) — to be removed.
 
 ## Pages
 

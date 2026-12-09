@@ -5,6 +5,14 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "saray-gold-website",
   "compatibility_date": "2026-12-01",
+  // The shop's domain (registered at Cloudflare). Canonical links point to the bare domain.
+  "routes": [
+    { "pattern": "saraykuyumcu.com", "custom_domain": true },
+    { "pattern": "www.saraykuyumcu.com", "custom_domain": true }
+  ],
+  // One public address only: no *.workers.dev copy of the site.
+  "workers_dev": false,
+  "preview_urls": false,
   "assets": {
     "directory": "./out",
     // Unknown paths get the nearest 404.html (/tr/404.html, /en/404.html or /404.html) with a 404 status.
