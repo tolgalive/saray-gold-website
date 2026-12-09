@@ -156,8 +156,8 @@ export function GalleryView({ items, labels }: GalleryViewProps) {
                   </button>
                 </div>
 
+                {/* No visible caption — the photo code is shown in the title; the description stays as alt text. */}
                 <div className="mt-4 flex flex-col items-center gap-3 text-center">
-                  <p className="max-w-[60ch] text-sm text-stone">{current.alt}</p>
                   <a
                     href={current.whatsappUrl}
                     target="_blank"
