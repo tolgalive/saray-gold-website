@@ -66,7 +66,7 @@ Read this first when resuming. Together with `git log` it says exactly where the
 
 - Vercel Hobby does not allow commercial sites and Pro ($20/month) was too expensive for the shop, so the site is now a static export served by Cloudflare (free plan). Details: README "Deployment".
 - Verified locally with `npm run preview` (wrangler dev): `/` → 302 `/tr`; all pages 200; `/tr/typo`, `/en/nope`, `/fr` → branded 404; client navigation, segment prefetch, TR↔EN switch and gallery lightbox work.
-- Live on https://saraykuyumcu.com (2026-12-09): domain bought at Cloudflare Registrar, attached as Workers custom domain (apex + www), `.env.production` set. Verified live: `/` → 302 `/tr`; pages 200; unknown path → branded 404; canonical and OG use saraykuyumcu.com. Remaining: remove the old Vercel project.
+- Live on https://saraykuyumcu.com (2026-12-09): domain bought at Cloudflare Registrar, attached as Workers custom domain (apex + www), `.env.production` set. Verified live: `/` → 302 `/tr`; pages 200; unknown path → branded 404; canonical and OG use saraykuyumcu.com. Old Vercel project deleted the same day (its URL now returns 404).
 - Piece names and gallery captions/codes are no longer shown: pieces appear by code only (names optional in `pieces.ts`), gallery photos have no visible text.
 
 ## NEXT
