@@ -87,9 +87,6 @@ export function GalleryView({ items, labels }: GalleryViewProps) {
                 blurDataURL={item.image.blurDataURL}
                 className="h-auto w-full transition-transform duration-700 ease-glide group-hover:scale-[1.03]"
               />
-              <span className="absolute bottom-3 right-3 rounded-full bg-night/80 px-3 py-1 text-xs tabular-nums text-gold">
-                {item.id}
-              </span>
             </button>
           </li>
         ))}
@@ -111,11 +108,8 @@ export function GalleryView({ items, labels }: GalleryViewProps) {
             {current ? (
               <>
                 <div className="flex items-center justify-between gap-4">
+                  {/* Photo codes are not shown in the gallery; they only travel in the WhatsApp message. */}
                   <Dialog.Title className="text-sm tabular-nums text-stone">
-                    <span className="text-gold">{current.id}</span>
-                    <span className="mx-3 text-smoke" aria-hidden="true">
-                      |
-                    </span>
                     {format(labels.position, { current: (index ?? 0) + 1, total: items.length })}
                   </Dialog.Title>
                   <Dialog.Close
