@@ -1,0 +1,10 @@
+# Cloudflare static headers (the site has no server, so no next.config headers()).
+
+# Hashed build files never change: cache them for a year.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

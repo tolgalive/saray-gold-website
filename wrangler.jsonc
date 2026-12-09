@@ -1,0 +1,15 @@
+// Cloudflare Workers (static assets only — no server code runs).
+// Deploy: npm run deploy   (builds /out, then uploads it)
+// Local check: npm run preview  (http://localhost:8787)
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "saray-gold-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    // Unknown paths get the nearest 404.html (/tr/404.html, /en/404.html or /404.html) with a 404 status.
+    "not_found_handling": "404-page",
+    // /tr/about is served from /tr/about.html.
+    "html_handling": "auto-trailing-slash"
+  }
+}

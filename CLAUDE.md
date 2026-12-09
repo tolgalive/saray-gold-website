@@ -21,7 +21,7 @@ See [docs/PROJECT_SCOPE.md](docs/PROJECT_SCOPE.md) for objectives/pages/features
 - Motion: GSAP (ScrollTrigger, SplitText) + Lenis. See `docs/DESIGN_SYSTEM.md`.
 - `[locale]` holds the root layout. Never link between locales with `next/link` — use a plain `<a>` (see `LanguageSwitcher.tsx` for why).
 - No database, no backend API, no authentication in v1. Product/business data lives in local structured files (e.g. JSON/TS) inside the repo.
-- Static-first rendering — the site should be deployable as a static or near-static Next.js site.
+- Static export (`output: "export"`), hosted on Cloudflare (see README "Deployment"). No server features: no `proxy.ts`, route handlers that read the request, next.config redirects/headers, or Next image optimization. Every dynamic route needs `generateStaticParams` + `dynamicParams = false`.
 - All code, comments, identifiers, filenames, and commit messages: **English only**, regardless of the site's bilingual content.
 
 ## Bilingual Routing Rules
@@ -85,7 +85,7 @@ Explicitly **out of scope** for v1 (do not build even if it seems easy):
 
 **Redesign ("Night Window"), branch `approved-luxury-redesign`.** Work happens in 6 stages; after each stage stop and wait for the user's "devam". Current status, next step, and open questions are always in [docs/REDESIGN_PROGRESS.md](docs/REDESIGN_PROGRESS.md) — read it first when resuming. Open business questions: [docs/MISSING_INFORMATION.md](docs/MISSING_INFORMATION.md).
 
-Test real behaviour with a production build (`npm run build && npm run start`): on a cold `next dev` server every route compiles on first visit, so clicks can look dead for seconds.
+Test real behaviour with the static build on a local Cloudflare server (`npm run preview`, http://localhost:8787): on a cold `next dev` server every route compiles on first visit, so clicks can look dead for seconds.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

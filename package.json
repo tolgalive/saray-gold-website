@@ -4,9 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "preview": "next build && next start",
+    "build": "next build && node scripts/postbuild.mjs",
+    "preview": "npm run build && wrangler dev --port 8787",
+    "deploy": "npm run build && wrangler deploy",
     "lint": "eslint",
     "images": "node scripts/process-images.mjs"
   },
@@ -30,6 +30,7 @@
     "eslint-config-next": "16.3.0",
     "sharp": "^0.35.5",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.172.1"
   }
 }

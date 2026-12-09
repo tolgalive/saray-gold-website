@@ -9,22 +9,28 @@ No cart, no payment, no database, no forms, no analytics: every enquiry goes to 
 ```bash
 npm install        # once
 npm run dev        # development (http://localhost:3000) — slow on first visit of each page
-npm run preview    # production build + start: use this to see the real speed and animations
-npm run build      # production build only
+npm run preview    # static build + local Cloudflare server (http://localhost:8787): real speed, redirects and 404s
+npm run build      # static export to out/ only
+npm run deploy     # build + upload to Cloudflare (needs: npx wrangler login, once)
 npm run lint       # ESLint
 npx tsc --noEmit   # TypeScript check
 npm run images     # re-process photos (see "Photos" below)
 ```
 
-Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://example.com`) when deploying — canonical links, Open Graph and the sitemap use it.
+Set `NEXT_PUBLIC_SITE_URL` in `.env.production` (committed; it is not a secret), e.g. `NEXT_PUBLIC_SITE_URL=https://example.com`: canonical links, Open Graph and the sitemap use it. The build warns while it is missing.
 
-## Deployment (Vercel)
+## Deployment (Cloudflare)
 
-- Preview site: **https://saray-gold-website.vercel.app** (Vercel project `tolga-kara/saray-gold-website`, Hobby plan — fine for previews; a commercial launch needs a paid plan or another host).
-- Deploy a new version from this folder: `vercel deploy --prod` (Vercel CLI, logged in as the project owner).
-- `NEXT_PUBLIC_SITE_URL` is set in Vercel (Production) to the URL above. Change it when the real domain is connected, then deploy again.
-- `.vercelignore` keeps `assets-source/` (original and excluded photos) out of every upload.
-- Share only the short production URL: the long per-deployment URLs are behind Vercel login (Deployment Protection).
+The site is a **static export** (`output: "export"`): `npm run build` writes plain HTML/CSS/JS to `out/`, and Cloudflare serves it (Workers static assets, free plan; commercial use allowed). No server code runs.
+
+- Config: `wrangler.jsonc` (assets from `out/`; unknown paths get the nearest `404.html` with a 404 status).
+- `public/_redirects`: `/` → `/tr` (replaces `proxy.ts`, which a static site cannot run).
+- `public/_headers`: long cache for hashed `/_next/static/*` files, basic security headers.
+- `scripts/postbuild.mjs`: copies the branded 404 to the root and flattens Next's segment prefetch files (the export writes them nested, the router requests flat names).
+- Branded 404: `app/[locale]/404/page.tsx` → `/tr/404.html`, `/en/404.html` (noindex).
+- Images are served as-is (`images.unoptimized`): they are already resized WebP files from `npm run images`.
+- Deploy: `npm run deploy` (first time: `npx wrangler login`). The custom domain is attached in the Cloudflare dashboard (Workers & Pages → saray-gold-website → Settings → Domains & Routes).
+- Old preview: https://saray-gold-website.vercel.app (Vercel Hobby, not for commercial use). Remove the Vercel project once the Cloudflare site is live.
 
 ## Pages
 

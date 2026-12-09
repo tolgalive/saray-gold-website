@@ -3,6 +3,9 @@ import { categories } from "@/content/data/categories";
 import { pieces, primaryCategory } from "@/content/data/pieces";
 import { absoluteUrl } from "@/lib/site";
 
+// Generated once at build time (static export).
+export const dynamic = "force-static";
+
 /** Every page in both languages, each with its TR/EN alternates. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths: { path: string; priority: number }[] = [

@@ -1,0 +1,2 @@
+# Cloudflare static redirects (the site has no server, so no proxy.ts).
+/ /tr 302

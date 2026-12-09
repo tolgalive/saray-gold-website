@@ -32,6 +32,8 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+# public build settings only (site URL) — never put secrets here
+!.env.production
 
 # vercel
 .vercel
@@ -43,5 +45,5 @@ next-env.d.ts
 # third-party ads / legally risky source images — never commit or publish
 /assets-source/excluded/
 
-.vercel
-.env*
+# cloudflare wrangler local state
+.wrangler/
