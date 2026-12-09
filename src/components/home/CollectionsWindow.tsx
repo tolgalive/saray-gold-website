@@ -13,7 +13,6 @@ export type WindowCase = {
   slug: string;
   name: string;
   href: string;
-  countLabel?: string;
   image?: SiteImage;
   imageAlt?: string;
   whatsappUrl?: string;
@@ -125,9 +124,7 @@ export function CollectionsWindow({ title, lead, cases, labels }: CollectionsWin
                   <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-night via-night/60 to-transparent" />
                   <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
                     <span>
-                      <span className="block text-title text-ivory">{item.name}</span>
-                      {item.countLabel ? <span className="mt-1 block text-sm text-stone">{item.countLabel}</span> : null}
-                    </span>
+                      <span className="block text-title text-ivory">{item.name}</span>                    </span>
                     <span
                       aria-hidden="true"
                       className="flex size-10 shrink-0 items-center justify-center rounded-full border border-gold/50 text-gold transition-colors duration-500 group-hover:bg-gold group-hover:text-night"

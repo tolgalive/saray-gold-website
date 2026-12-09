@@ -40,9 +40,8 @@ export function PieceCard({ href, image, name, code, codeLabel, sizes, revealDel
         <span className="text-[0.95rem] leading-snug text-ivory/90 transition-colors duration-300 group-hover:text-ivory">
           {name}
         </span>
-        <span className="shrink-0 text-xs tabular-nums text-gold">
-          <span className="sr-only">{codeLabel} </span>
-          {code}
+        <span className="shrink-0 whitespace-nowrap text-xs tabular-nums text-gold">
+          <span className="text-stone">{codeLabel}</span> {code}
         </span>
       </span>
     </Link>

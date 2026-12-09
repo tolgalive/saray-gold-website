@@ -7,9 +7,7 @@ import { PriceNotice } from "@/components/catalogue/PriceNotice";
 import { RevealHeading } from "@/components/motion/RevealHeading";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { categories } from "@/content/data/categories";
-import { getPiecesInCategory } from "@/content/data/pieces";
 import { getDictionary, resolveLocale } from "@/lib/i18n";
-import { pieceCount } from "@/lib/format";
 import { getImage } from "@/lib/images";
 import { pageMetadata } from "@/lib/metadata";
 import { routes } from "@/lib/routes";
@@ -60,7 +58,6 @@ export default async function CollectionsPage({ params }: Props) {
         <ul className="mx-auto max-w-7xl space-y-20 px-5 sm:px-10 lg:space-y-32">
           {withPhotos.map((category, index) => {
             const image = getImage(category.coverId as string);
-            const count = getPiecesInCategory(category.slug).length;
             const name = category.name[locale];
             const reversed = index % 2 === 1;
             return (
@@ -86,10 +83,7 @@ export default async function CollectionsPage({ params }: Props) {
                     />
                   </span>
                   <span className={`block lg:col-span-5 ${reversed ? "lg:order-1" : ""}`}>
-                    <span className="block text-sm tabular-nums text-gold">
-                      {pieceCount(count, common.pieceCountOne, common.pieceCountOther)}
-                    </span>
-                    <RevealHeading as="h2" className="mt-3 text-display-l text-ivory">
+                    <RevealHeading as="h2" className="text-display-l text-ivory">
                       {name}
                     </RevealHeading>
                     <span className="mt-4 block max-w-[36ch] text-lg text-stone">{category.description[locale]}</span>

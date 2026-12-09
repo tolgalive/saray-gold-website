@@ -9,7 +9,6 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { categories, getCategory } from "@/content/data/categories";
 import { getPiecesInCategory, primaryCategory } from "@/content/data/pieces";
 import { getDictionary, resolveLocale } from "@/lib/i18n";
-import { pieceCount } from "@/lib/format";
 import { getImage } from "@/lib/images";
 import { pageMetadata } from "@/lib/metadata";
 import { routes } from "@/lib/routes";
@@ -84,14 +83,7 @@ export default async function CategoryPage({ params }: Props) {
             newTabHint={common.newTab}
             topic={{ kind: "category", category: name }}
           />
-          <div className="space-y-1">
-            {pieces.length ? (
-              <p className="text-sm tabular-nums text-gold">
-                {pieceCount(pieces.length, common.pieceCountOne, common.pieceCountOther)}
-              </p>
-            ) : null}
-            <PriceNotice message={common.priceNotice} />
-          </div>
+          <PriceNotice message={common.priceNotice} />
         </div>
       </PageHeader>
 
