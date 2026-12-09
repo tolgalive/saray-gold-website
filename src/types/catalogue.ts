@@ -33,7 +33,8 @@ export type Piece = {
   id: string;
   /** First entry is the primary category — it decides the piece's URL. */
   categories: CategorySlug[];
-  name: LocalizedText;
+  /** Optional: without a name the site shows the code (and the collection) instead. */
+  name?: LocalizedText;
   description?: LocalizedText;
   /** Never displayed in v1. Kept so prices or a cart can be added later. */
   price?: number;

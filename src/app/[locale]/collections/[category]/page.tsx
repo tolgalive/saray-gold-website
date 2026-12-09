@@ -96,7 +96,8 @@ export default async function CategoryPage({ params }: Props) {
                   key={piece.id}
                   href={routes.piece(locale, primaryCategory(piece), piece.id)}
                   image={getImage(piece.id)}
-                  name={piece.name[locale]}
+                  name={piece.name?.[locale]}
+                  categoryName={name}
                   code={piece.id}
                   codeLabel={common.code}
                   revealDelay={(index % 3) * 0.08}

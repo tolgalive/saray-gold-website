@@ -44,13 +44,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, piece, category } = await load(params);
   const { common } = getDictionary(locale);
   const image = getImage(piece.id);
-  const name = piece.name[locale];
+  const name = piece.name?.[locale];
+  const categoryName = category.name[locale];
+  // Without a piece name: "Kolyeler K-03".
+  const title = name ? `${name} (${piece.id})` : `${categoryName} ${piece.id}`;
   return pageMetadata({
     locale,
     path: `/collections/${category.slug}/${piece.id}`,
-    title: `${name} (${piece.id})`,
-    description: `${name} — ${category.name[locale]}, Saray Gold & Diamond. ${common.code}: ${piece.id}. ${common.priceNotice}`,
-    image: { src: image.src, width: image.width, height: image.height, alt: name },
+    title,
+    description: `${name ? `${name} — ` : ""}${categoryName}, Saray Gold & Diamond. ${common.code}: ${piece.id}. ${common.priceNotice}`,
+    image: { src: image.src, width: image.width, height: image.height, alt: title },
   });
 }
 
@@ -60,7 +63,7 @@ export default async function PiecePage({ params }: Props) {
   const { common, nav, collectionsPage, categoryPage, piecePage, trust } = dictionary;
 
   const image = getImage(piece.id);
-  const name = piece.name[locale];
+  const name = piece.name?.[locale];
   const categoryName = category.name[locale];
   const otherCategories = piece.categories.slice(1).map((slug) => getCategory(slug)).filter(Boolean);
   const related = getPiecesInCategory(category.slug).filter((item) => item.id !== piece.id).slice(0, 4);
@@ -82,7 +85,7 @@ export default async function PiecePage({ params }: Props) {
               { name: nav.home, path: routes.home(locale) },
               { name: collectionsPage.title, path: routes.collections(locale) },
               { name: categoryName, path: routes.category(locale, category.slug) },
-              { name, path: routes.piece(locale, category.slug, piece.id) },
+              { name: name ?? piece.id, path: routes.piece(locale, category.slug, piece.id) },
             ])
           ),
         }}
@@ -105,7 +108,7 @@ export default async function PiecePage({ params }: Props) {
                 <div aria-hidden="true" className="nameplate-glow absolute inset-0" />
                 <Image
                   src={image.src}
-                  alt={format(piecePage.imageAlt, { name, id: piece.id })}
+                  alt={format(piecePage.imageAlt, { name: name ?? categoryName, id: piece.id })}
                   width={image.width}
                   height={image.height}
                   sizes="(min-width: 1024px) 55vw, 100vw"
@@ -120,12 +123,13 @@ export default async function PiecePage({ params }: Props) {
 
             <div className="lg:col-span-5">
               <div className="lg:sticky lg:top-28">
+                {/* Named piece: "Kod K-03" above the name. Unnamed: "Kod" above a large "K-03". */}
                 <p className="hero-fade text-sm tabular-nums text-gold">
-                  {common.code} {piece.id}
+                  {name ? `${common.code} ${piece.id}` : common.code}
                 </p>
-                <h1 className="mt-4 text-display-l text-ivory">
+                <h1 className="mt-4 text-display-l tabular-nums text-ivory">
                   <span className="hero-line">
-                    <span>{name}</span>
+                    <span>{name ?? piece.id}</span>
                   </span>
                 </h1>
 
@@ -194,7 +198,8 @@ export default async function PiecePage({ params }: Props) {
                   key={item.id}
                   href={routes.piece(locale, primaryCategory(item), item.id)}
                   image={getImage(item.id)}
-                  name={item.name[locale]}
+                  name={item.name?.[locale]}
+                  categoryName={categoryName}
                   code={item.id}
                   codeLabel={common.code}
                   sizes="(min-width: 1024px) 22vw, 50vw"
