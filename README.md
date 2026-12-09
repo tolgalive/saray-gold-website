@@ -71,7 +71,7 @@ Change the sentence in both files. If a key exists in one file but not the other
 2. Add an entry to `scripts/images.config.mjs`: an `id`, the `source` file name, the `folder` (`pieces`, `gallery` or `store`) and an optional `crop` (fractions trimmed from each edge, used to remove Instagram arrows, logos or text).
 3. Run `npm run images`. This writes the WebP file to `public/images/…`, updates `src/content/data/image-manifest.json` (size + blur placeholder) and regenerates the social share image `public/og/og.jpg`.
 
-Never put other brands' ads or photos with visible luxury-brand logos on the site (see CLAUDE.md). `assets-source/excluded/` is gitignored on purpose.
+Never put other brands' ads or photos with visible luxury-brand logos on the site (see CLAUDE.md). The whole `assets-source/` folder is gitignored on purpose: the repository is public, and only the processed photos in `public/images/` are published.
 
 ### Pieces (products)
 
@@ -98,7 +98,7 @@ Temporary wordmark generated from the Cinzel typeface: `src/components/brand/log
 ## Folder structure
 
 ```
-assets-source/        original photos (excluded/ is gitignored)
+assets-source/        original photos (local only, gitignored)
 scripts/              image pipeline (npm run images)
 public/brand, images, og
 src/app/[locale]/     pages (the [locale] layout is the root layout)

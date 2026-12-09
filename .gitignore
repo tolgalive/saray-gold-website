@@ -42,8 +42,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# third-party ads / legally risky source images — never commit or publish
-/assets-source/excluded/
+# source photos: kept locally only (public repo). excluded/ = third-party ads /
+# legally risky images — never commit or publish; originals/ = unedited photos
+# (may show Instagram UI, supplier names) — only the processed public/images are published.
+/assets-source/
 
 # cloudflare wrangler local state
 .wrangler/

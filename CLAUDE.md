@@ -37,7 +37,7 @@ See [docs/PROJECT_SCOPE.md](docs/PROJECT_SCOPE.md) for objectives/pages/features
 
 - Real product names, codes, specifications, and prices **will be added later** — do not invent them now.
 - Never infer or fabricate gold purity, weight, gemstone type, price, certification, or stock availability from a photograph or from category names.
-- The owner's own photos (selected manually from his Instagram and supplied by Tolga) are approved. Originals live in `assets-source/originals/`; processed web versions in `public/images/`. `assets-source/excluded/` holds other brands' ads and legally risky images — never publish them (the folder is gitignored).
+- The owner's own photos (selected manually from his Instagram and supplied by Tolga) are approved. Originals live in `assets-source/originals/`; processed web versions in `public/images/`. `assets-source/excluded/` holds other brands' ads and legally risky images — never publish them (the whole `assets-source/` folder is gitignored and kept only on Tolga's computer, because the repository is public).
 - Images must **never be automatically scraped, downloaded in bulk, or pulled programmatically** from Instagram, Facebook, or any third-party source.
 - Categories without approved photos show a "photos coming soon, ask on WhatsApp" state — never stock photos presented as this shop's inventory.
 - Do not use other brands' ads, third-party brand logos, or designs that imitate luxury brands (e.g. visible BVLGARI/Versace marks, Cartier-style bangles).
