@@ -62,6 +62,13 @@ Read this first when resuming. Together with `git log` it says exactly where the
 - `NEXT_PUBLIC_SITE_URL` set in Vercel Production → canonical, hreflang, OG and sitemap verified on the live site.
 - Verified on the live URL without login: `/` → 307 `/tr`; `/tr`, `/en`, a piece page, gallery, contact 200; unknown page 404; sitemap (100 URLs) and `og/og.jpg` 200.
 
+## Hosting move to Cloudflare (2026-12-09)
+
+- Vercel Hobby does not allow commercial sites and Pro ($20/month) was too expensive for the shop, so the site is now a static export served by Cloudflare (free plan). Details: README "Deployment".
+- Verified locally with `npm run preview` (wrangler dev): `/` → 302 `/tr`; all pages 200; `/tr/typo`, `/en/nope`, `/fr` → branded 404; client navigation, segment prefetch, TR↔EN switch and gallery lightbox work.
+- Waiting on: Tolga's Cloudflare account (`npx wrangler login`), the domain name (being decided with the owner), then `.env.production` with `NEXT_PUBLIC_SITE_URL`, `npm run deploy`, attach the domain, verify live, remove the Vercel project.
+- Piece names and gallery captions/codes are no longer shown: pieces appear by code only (names optional in `pieces.ts`), gallery photos have no visible text.
+
 ## NEXT
 
 Nothing required for the owner demo. Open user feedback (2026-10-18): descenders of "ğ/g" clipped by masked line reveals; too many WhatsApp repeats; GitHub repo (private first). Open items are in "Finish gate" above and in docs/MISSING_INFORMATION.md.
